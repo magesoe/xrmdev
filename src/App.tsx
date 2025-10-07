@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import ScrollToTop from './components/ScrollToTop';
 import Home from './pages/Home';
 import Plugins from './pages/Plugins';
 import CustomApis from './pages/CustomApis';
@@ -16,6 +17,7 @@ import EnvironmentManagement from './pages/EnvironmentManagement';
 function App() {
   return (
     <Router>
+      <ScrollToTop />
       <Helmet>
         <title>Modern Dataverse Development - Code Agent Friendly</title>
         <meta name="description" content="The modern way to build on Dataverse with code agent friendly patterns, shift-left error detection, comprehensive telemetry, and modern .NET and TypeScript development." />
