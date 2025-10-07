@@ -1,35 +1,46 @@
 import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import Features from './components/Features';
-import Benefits from './components/Benefits';
-import Comparison from './components/Comparison';
-import CTA from './components/CTA';
 import Footer from './components/Footer';
+import Home from './pages/Home';
+import Plugins from './pages/Plugins';
+import CustomApis from './pages/CustomApis';
+import FormScripts from './pages/FormScripts';
+import PCF from './pages/PCF';
+import DataModel from './pages/DataModel';
+import AzureIntegration from './pages/AzureIntegration';
+import Telemetry from './pages/Telemetry';
+import EnvironmentManagement from './pages/EnvironmentManagement';
 
 function App() {
   return (
-    <>
+    <Router>
       <Helmet>
-        <title>XrmBedrock - Professional Dataverse Development Framework</title>
-        <meta name="description" content="XrmBedrock provides professional developers with powerful tools and streamlined workflows that go beyond Microsoft's standard offerings for Dataverse development." />
-        <meta name="keywords" content="XrmBedrock, Dataverse, Microsoft Dynamics 365, CRM development, Power Platform, Developer tools" />
-        <link rel="canonical" href="https://xrmbedrock.com" />
+        <title>Modern Dataverse Development - Code Agent Friendly</title>
+        <meta name="description" content="The modern way to build on Dataverse with code agent friendly patterns, shift-left error detection, comprehensive telemetry, and modern .NET and TypeScript development." />
+        <meta name="keywords" content="Dataverse, Microsoft Dynamics 365, Power Platform, Modern Development, TypeScript, .NET, Azure Integration, Code Agent, AI-Friendly Development" />
+        <link rel="canonical" href="https://www.xrm.dev" />
       </Helmet>
-      
+
       <div className="min-h-screen bg-slate-950 text-white">
         <Navbar />
         <main>
-          <Hero />
-          <Features />
-          <Benefits />
-          <Comparison />
-          <CTA />
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/plugins" element={<Plugins />} />
+            <Route path="/custom-apis" element={<CustomApis />} />
+            <Route path="/form-scripts" element={<FormScripts />} />
+            <Route path="/pcf" element={<PCF />} />
+            <Route path="/data-model" element={<DataModel />} />
+            <Route path="/azure-integration" element={<AzureIntegration />} />
+            <Route path="/telemetry" element={<Telemetry />} />
+            <Route path="/environment-management" element={<EnvironmentManagement />} />
+          </Routes>
         </main>
         <Footer />
       </div>
-    </>
+    </Router>
   );
 }
 

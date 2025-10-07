@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Bash(dotnet build:*)",
+      "Bash(dotnet test:*)",
+      "Bash(find:*)",
+      "Bash(grep:*)",
+      "Bash(mkdir:*)",
+      "Bash(dotnet format:*)",
+      "Bash(sed:*)",
+      "Bash(dir:*)",
+      "Bash(rg:*)"
+    ],
+    "deny": []
+  }
+}

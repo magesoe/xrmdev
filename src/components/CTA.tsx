@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { Github, ArrowRight, BookOpen, Mail } from 'lucide-react';
+import { Github, BookOpen, Mail } from 'lucide-react';
 
 const CTA: React.FC = () => {
   const [ref, inView] = useInView({

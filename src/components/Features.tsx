@@ -1,12 +1,11 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { 
-  Code2, 
-  GitBranch, 
-  Workflow, 
-  Cloud, 
-  Layers, 
+import {
+  Code2,
+  Workflow,
+  Cloud,
+  Layers,
   Zap,
   FileCode,
   RefreshCw,

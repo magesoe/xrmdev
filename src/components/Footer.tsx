@@ -1,5 +1,5 @@
 import React from 'react';
-import { Github, Twitter, Linkedin, Globe } from 'lucide-react';
+import { Github, Linkedin, Globe } from 'lucide-react';
 
 const Footer: React.FC = () => {
   return (
