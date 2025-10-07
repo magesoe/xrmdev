@@ -2,6 +2,8 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Workflow, Shield, Code, Database } from 'lucide-react';
+import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
+import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
 
 const CustomApis: React.FC = () => {
   const [ref, inView] = useInView({
@@ -67,37 +69,306 @@ const CustomApis: React.FC = () => {
 
       <section className="py-20 bg-slate-900/50">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-6xl mx-auto">
             <h2 className="text-3xl font-bold mb-8 text-center">
-              Best Practices
+              Custom API Implementation <span className="gradient-text">Example</span>
             </h2>
-            <div className="space-y-6 text-slate-300">
-              <div className="bg-slate-800 p-6 rounded-xl">
-                <h3 className="text-xl font-semibold mb-3 text-white">Code-First Definition</h3>
-                <p className="mb-3">Define Custom APIs directly in code with attributes that specify parameters, binding, and privileges:</p>
-                <ul className="space-y-2 ml-6">
-                  <li className="list-disc">Request and response parameters defined as strongly-typed classes</li>
-                  <li className="list-disc">Automatic entity binding configuration</li>
-                  <li className="list-disc">Declarative privilege and security settings</li>
-                </ul>
+
+            <div className="mb-8 text-slate-300">
+              <p className="text-lg mb-4">
+                Custom APIs are defined entirely in code using a fluent registration API. Request and response parameters are strongly-typed, providing compile-time validation and automatic API metadata deployment. The same registration metadata enables seamless local testing.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
+              <div className="bg-slate-800 rounded-xl overflow-hidden">
+                <div className="bg-primary-600 px-6 py-3">
+                  <h3 className="text-lg font-semibold text-white">Custom API Logic</h3>
+                </div>
+                <div className="p-6">
+                  <SyntaxHighlighter
+                    language="csharp"
+                    style={vscDarkPlus}
+                    customStyle={{
+                      margin: 0,
+                      borderRadius: '0.5rem',
+                      fontSize: '0.875rem',
+                    }}
+                  >
+                    {`public class CalculateRevenueAPI : CustomAPI
+{
+    public CalculateRevenueAPI()
+    {
+        // In-code registration with fluent API
+        RegisterCustomAPI(
+            "new_CalculateRevenue",
+            Execute
+        )
+        .MakeFunction() // GET request
+        .SetBindingType(BindingType.Entity, "account")
+        .AddRequestParameter(
+            new CustomAPIRequestParameter(
+                "StartDate",
+                RequestParameterType.DateTime,
+                isOptional: false
+            )
+        )
+        .AddRequestParameter(
+            new CustomAPIRequestParameter(
+                "EndDate",
+                RequestParameterType.DateTime,
+                isOptional: false
+            )
+        )
+        .AddResponseProperty(
+            new CustomAPIResponseProperty(
+                "TotalRevenue",
+                RequestParameterType.Decimal
+            )
+        )
+        .AddResponseProperty(
+            new CustomAPIResponseProperty(
+                "InvoiceCount",
+                RequestParameterType.Integer
+            )
+        );
+    }
+
+    private void Execute(
+        IServiceProvider serviceProvider)
+    {
+        var context = serviceProvider
+            .GetService<IPluginExecutionContext>();
+        var service = serviceProvider
+            .GetService<IOrganizationService>();
+
+        // Get bound entity and parameters
+        var accountRef = (EntityReference)context
+            .InputParameters["Target"];
+        var startDate = (DateTime)context
+            .InputParameters["StartDate"];
+        var endDate = (DateTime)context
+            .InputParameters["EndDate"];
+
+        // Query invoices
+        var query = new QueryExpression("invoice")
+        {
+            ColumnSet = new ColumnSet("totalamount"),
+            Criteria = new FilterExpression
+            {
+                Conditions =
+                {
+                    new ConditionExpression(
+                        "customerid",
+                        ConditionOperator.Equal,
+                        accountRef.Id),
+                    new ConditionExpression(
+                        "createdon",
+                        ConditionOperator.GreaterEqual,
+                        startDate),
+                    new ConditionExpression(
+                        "createdon",
+                        ConditionOperator.LessEqual,
+                        endDate)
+                }
+            }
+        };
+
+        var invoices = service
+            .RetrieveMultiple(query).Entities;
+
+        var totalRevenue = invoices
+            .Sum(i => i.GetAttributeValue<Money>(
+                "totalamount")?.Value ?? 0);
+
+        // Return strongly-typed response
+        context.OutputParameters["TotalRevenue"] =
+            totalRevenue;
+        context.OutputParameters["InvoiceCount"] =
+            invoices.Count;
+    }
+}`}
+                  </SyntaxHighlighter>
+                </div>
               </div>
 
-              <div className="bg-slate-800 p-6 rounded-xl">
-                <h3 className="text-xl font-semibold mb-3 text-white">Separation of Concerns</h3>
-                <ul className="space-y-2 ml-6">
-                  <li className="list-disc">Keep API interface separate from business logic implementation</li>
-                  <li className="list-disc">Use dependency injection for testable services</li>
-                  <li className="list-disc">Version your API contracts independently</li>
-                </ul>
-              </div>
+              <div className="bg-slate-800 rounded-xl overflow-hidden">
+                <div className="bg-secondary-600 px-6 py-3">
+                  <h3 className="text-lg font-semibold text-white">Test</h3>
+                </div>
+                <div className="p-6">
+                  <SyntaxHighlighter
+                    language="csharp"
+                    style={vscDarkPlus}
+                    customStyle={{
+                      margin: 0,
+                      borderRadius: '0.5rem',
+                      fontSize: '0.875rem',
+                    }}
+                  >
+                    {`[Fact]
+public void CalculateRevenue_MultipleInvoices_Success()
+{
+    // Arrange
+    var accountId = _orgService.Create(
+        new Account { Name = "Contoso" }
+    );
 
-              <div className="bg-slate-800 p-6 rounded-xl">
-                <h3 className="text-xl font-semibold mb-3 text-white">Client Code Generation</h3>
-                <ul className="space-y-2 ml-6">
-                  <li className="list-disc">Generate TypeScript client code from Custom API definitions</li>
-                  <li className="list-disc">Ensure type safety across frontend and backend</li>
-                  <li className="list-disc">Keep client and server contracts in sync automatically</li>
-                </ul>
+    var startDate = new DateTime(2024, 1, 1);
+    var endDate = new DateTime(2024, 12, 31);
+
+    // Create test invoices
+    _orgService.Create(new Entity("invoice")
+    {
+        ["customerid"] = new EntityReference(
+            "account", accountId),
+        ["totalamount"] = new Money(1000),
+        ["createdon"] = new DateTime(2024, 3, 15)
+    });
+
+    _orgService.Create(new Entity("invoice")
+    {
+        ["customerid"] = new EntityReference(
+            "account", accountId),
+        ["totalamount"] = new Money(2500),
+        ["createdon"] = new DateTime(2024, 6, 20)
+    });
+
+    // Act - execute Custom API locally
+    var request = new OrganizationRequest(
+        "new_CalculateRevenue")
+    {
+        ["Target"] = new EntityReference(
+            "account", accountId),
+        ["StartDate"] = startDate,
+        ["EndDate"] = endDate
+    };
+
+    var response = _orgService.Execute(request);
+
+    // Assert - strongly-typed response
+    Assert.Equal(
+        3500m,
+        response["TotalRevenue"]
+    );
+    Assert.Equal(
+        2,
+        response["InvoiceCount"]
+    );
+}
+
+[Fact]
+public void CalculateRevenue_OutsideDateRange_Zero()
+{
+    // Arrange
+    var accountId = _orgService.Create(
+        new Account { Name = "Fabrikam" }
+    );
+
+    _orgService.Create(new Entity("invoice")
+    {
+        ["customerid"] = new EntityReference(
+            "account", accountId),
+        ["totalamount"] = new Money(1000),
+        ["createdon"] = new DateTime(2023, 12, 31)
+    });
+
+    // Act
+    var request = new OrganizationRequest(
+        "new_CalculateRevenue")
+    {
+        ["Target"] = new EntityReference(
+            "account", accountId),
+        ["StartDate"] = new DateTime(2024, 1, 1),
+        ["EndDate"] = new DateTime(2024, 12, 31)
+    };
+
+    var response = _orgService.Execute(request);
+
+    // Assert
+    Assert.Equal(0m, response["TotalRevenue"]);
+    Assert.Equal(0, response["InvoiceCount"]);
+}`}
+                  </SyntaxHighlighter>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-gradient-to-br from-slate-800 to-slate-900 p-8 rounded-xl border border-primary-500/30">
+              <h3 className="text-2xl font-bold mb-6 text-center gradient-text">Why This Approach Works</h3>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="bg-slate-900/50 p-5 rounded-lg border border-slate-700 hover:border-primary-500/50 transition-colors">
+                  <div className="flex items-start gap-3 mb-3">
+                    <div className="bg-primary-500/20 p-2 rounded">
+                      <Code size={20} className="text-primary-400" />
+                    </div>
+                    <h4 className="font-semibold text-white text-lg">Type-Safe Contract</h4>
+                  </div>
+                  <p className="text-slate-300 text-sm leading-relaxed">
+                    Parameters and responses are strongly-typed:
+                  </p>
+                  <code className="block mt-2 text-xs text-primary-300 bg-slate-950 p-2 rounded">
+                    AddRequestParameter("StartDate", DateTime)
+                  </code>
+                  <p className="text-slate-400 text-sm mt-2">
+                    Compiler validates the contract. No runtime casting errors.
+                  </p>
+                </div>
+
+                <div className="bg-slate-900/50 p-5 rounded-lg border border-slate-700 hover:border-primary-500/50 transition-colors">
+                  <div className="flex items-start gap-3 mb-3">
+                    <div className="bg-secondary-500/20 p-2 rounded">
+                      <Workflow size={20} className="text-secondary-400" />
+                    </div>
+                    <h4 className="font-semibold text-white text-lg">Fluent Registration</h4>
+                  </div>
+                  <p className="text-slate-300 text-sm leading-relaxed">
+                    Chain methods to define metadata:
+                  </p>
+                  <code className="block mt-2 text-xs text-primary-300 bg-slate-950 p-2 rounded">
+                    .MakeFunction().SetBindingType(...)
+                  </code>
+                  <p className="text-slate-400 text-sm mt-2">
+                    Extracted at build, deployed automatically.
+                  </p>
+                </div>
+
+                <div className="bg-slate-900/50 p-5 rounded-lg border border-slate-700 hover:border-primary-500/50 transition-colors">
+                  <div className="flex items-start gap-3 mb-3">
+                    <div className="bg-primary-500/20 p-2 rounded">
+                      <Database size={20} className="text-primary-400" />
+                    </div>
+                    <h4 className="font-semibold text-white text-lg">Entity Binding</h4>
+                  </div>
+                  <p className="text-slate-300 text-sm leading-relaxed">
+                    Bind to specific entities:
+                  </p>
+                  <code className="block mt-2 text-xs text-primary-300 bg-slate-950 p-2 rounded">
+                    SetBindingType(BindingType.Entity, "account")
+                  </code>
+                  <p className="text-slate-400 text-sm mt-2">
+                    Ensures security context, simplifies logic.
+                  </p>
+                </div>
+
+                <div className="bg-slate-900/50 p-5 rounded-lg border border-slate-700 hover:border-primary-500/50 transition-colors">
+                  <div className="flex items-start gap-3 mb-3">
+                    <div className="bg-secondary-500/20 p-2 rounded">
+                      <Shield size={20} className="text-secondary-400" />
+                    </div>
+                    <h4 className="font-semibold text-white text-lg">Local Testing</h4>
+                  </div>
+                  <p className="text-slate-300 text-sm leading-relaxed">
+                    Execute Custom APIs in tests:
+                  </p>
+                  <code className="block mt-2 text-xs text-primary-300 bg-slate-950 p-2 rounded">
+                    _orgService.Execute(request)
+                  </code>
+                  <p className="text-slate-400 text-sm mt-2">
+                    Identical behavior to production. No deployment needed.
+                  </p>
+                </div>
               </div>
             </div>
           </div>

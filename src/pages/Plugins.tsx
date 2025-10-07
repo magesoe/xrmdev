@@ -2,6 +2,8 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Code2, CheckCircle, Zap, TestTube } from 'lucide-react';
+import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
+import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
 
 const Plugins: React.FC = () => {
   const [ref, inView] = useInView({
@@ -67,36 +69,333 @@ const Plugins: React.FC = () => {
 
       <section className="py-20 bg-slate-900/50">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-6xl mx-auto">
             <h2 className="text-3xl font-bold mb-8 text-center">
-              Shift-Left: <span className="gradient-text">Early Error Detection</span>
+              Plugin Implementation <span className="gradient-text">Example</span>
             </h2>
-            <div className="space-y-6 text-slate-300">
-              <div className="bg-slate-800 p-6 rounded-xl">
-                <h3 className="text-xl font-semibold mb-3 text-white">Static Analysis</h3>
-                <ul className="space-y-2 ml-6">
-                  <li className="list-disc">Roslyn analyzers catch common plugin mistakes at compile time</li>
-                  <li className="list-disc">Custom analyzers enforce architectural patterns and best practices</li>
-                  <li className="list-disc">Code fixes automatically resolve common issues</li>
-                </ul>
+
+            <div className="mb-8 text-slate-300">
+              <p className="text-lg mb-4">
+                With XrmBedrock, plugin registration happens directly in code using a fluent API. No more manual Plugin Registration Tool usage—the registration metadata lives alongside your logic and is automatically deployed.
+              </p>
+            </div>
+
+            <div className="mb-12">
+              <h3 className="text-2xl font-semibold mb-6 text-center">Business Logic Service</h3>
+              <div className="bg-slate-800 rounded-xl overflow-hidden max-w-4xl mx-auto mb-6">
+                <div className="bg-primary-600 px-6 py-3">
+                  <h4 className="text-lg font-semibold text-white">Services/AccountCategoryService.cs</h4>
+                </div>
+                <div className="p-6">
+                  <SyntaxHighlighter
+                    language="csharp"
+                    style={vscDarkPlus}
+                    customStyle={{
+                      margin: 0,
+                      borderRadius: '0.5rem',
+                      fontSize: '0.875rem',
+                    }}
+                  >
+                    {`// Business logic separated from plugin infrastructure
+// This service is fully testable and reusable
+public class AccountCategoryService(
+    IOrganizationService orgService,
+    ITracingService tracingService)
+{
+    // Static method called directly from RegisterPluginStep
+    public static void Execute(IServiceProvider serviceProvider)
+    {
+        var context = serviceProvider
+            .GetService<IPluginExecutionContext>();
+        var service = serviceProvider
+            .GetService<AccountCategoryService>();
+
+        var target = context.InputParameters["Target"] as Entity;
+        var account = target.ToEntity<Account>();
+
+        // Delegate to instance method
+        service.UpdateAccountCategory(account);
+    }
+
+    public void UpdateAccountCategory(Account account)
+    {
+        if (account.Revenue == null)
+        {
+            tracingService.Trace(
+                $"Account {account.Id} has no revenue, skipping");
+            return;
+        }
+
+        // Business rule: High revenue accounts are Preferred
+        if (account.Revenue.Value > 1000000)
+        {
+            account.AccountCategoryCode =
+                Account_AccountCategoryCode.PreferredCustomer;
+
+            tracingService.Trace(
+                $"Set account {account.Id} to Preferred Customer");
+
+            orgService.Update(account);
+        }
+        // Business rule: Medium revenue accounts are Standard
+        else if (account.Revenue.Value > 100000)
+        {
+            account.AccountCategoryCode =
+                Account_AccountCategoryCode.Standard;
+
+            tracingService.Trace(
+                $"Set account {account.Id} to Standard");
+
+            orgService.Update(account);
+        }
+    }
+}`}
+                  </SyntaxHighlighter>
+                </div>
+              </div>
+              <p className="text-center text-slate-400 mt-4">
+                The service uses C# 12 primary constructor syntax for clean dependency injection. The static <code className="text-slate-300">Execute</code> method handles plugin context extraction, while the instance method contains pure business logic—fully testable without plugin infrastructure.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
+              <div className="bg-slate-800 rounded-xl overflow-hidden">
+                <div className="bg-primary-600 px-6 py-3">
+                  <h3 className="text-lg font-semibold text-white">Plugin Registration</h3>
+                </div>
+                <div className="p-6">
+                  <SyntaxHighlighter
+                    language="csharp"
+                    style={vscDarkPlus}
+                    customStyle={{
+                      margin: 0,
+                      borderRadius: '0.5rem',
+                      fontSize: '0.875rem',
+                    }}
+                  >
+                    {`public class AccountCreatePlugin : Plugin
+{
+    public AccountCreatePlugin()
+    {
+        // In-code registration - no PRT needed!
+        // Service method called directly - no Execute wrapper!
+        RegisterPluginStep<Account>(
+            EventOperation.Create,
+            ExecutionStage.PostOperation,
+            AccountCategoryService.Execute
+        )
+        .SetExecutionMode(ExecutionMode.Asynchronous)
+        .AddFilteredAttributes(
+            nameof(Account.Revenue),
+            nameof(Account.NumberOfEmployees)
+        );
+    }
+
+    protected override void ConfigureServices(
+        IServiceCollection services)
+    {
+        // Register your services for DI
+        services.AddTransient<AccountCategoryService>();
+    }
+}`}
+                  </SyntaxHighlighter>
+                </div>
               </div>
 
-              <div className="bg-slate-800 p-6 rounded-xl">
-                <h3 className="text-xl font-semibold mb-3 text-white">Comprehensive Testing</h3>
-                <ul className="space-y-2 ml-6">
-                  <li className="list-disc">Unit tests with full mocking support for IOrganizationService</li>
-                  <li className="list-disc">Integration tests that exercise plugins end-to-end locally</li>
-                  <li className="list-disc">Data templates for consistent test data</li>
-                </ul>
-              </div>
+              <div className="bg-slate-800 rounded-xl overflow-hidden">
+                <div className="bg-secondary-600 px-6 py-3">
+                  <h3 className="text-lg font-semibold text-white">Test</h3>
+                </div>
+                <div className="p-6">
+                  <SyntaxHighlighter
+                    language="csharp"
+                    style={vscDarkPlus}
+                    customStyle={{
+                      margin: 0,
+                      borderRadius: '0.5rem',
+                      fontSize: '0.875rem',
+                    }}
+                  >
+                    {`[Fact]
+public void AccountCreate_HighRevenue_SetsPreferred()
+{
+    // Arrange - uses XrmMockup for local testing
+    var account = new Account
+    {
+        Name = "Contoso",
+        Revenue = new Money(1500000),
+        NumberOfEmployees = 250
+    };
 
-              <div className="bg-slate-800 p-6 rounded-xl">
-                <h3 className="text-xl font-semibold mb-3 text-white">Modern .NET Features</h3>
-                <ul className="space-y-2 ml-6">
-                  <li className="list-disc">Write with latest C# language features and .NET libraries</li>
-                  <li className="list-disc">ILRepack compiles everything down to .NET Framework 4.6.2</li>
-                  <li className="list-disc">Enjoy modern development experience without runtime limitations</li>
-                </ul>
+    // Act - plugin executes automatically!
+    var createdId = _orgService.Create(account);
+
+    // Assert
+    var result = _orgService.Retrieve(
+        Account.EntityLogicalName,
+        createdId,
+        new ColumnSet(true)
+    ).ToEntity<Account>();
+
+    Assert.Equal(
+        Account_AccountCategoryCode.PreferredCustomer,
+        result.AccountCategoryCode
+    );
+}
+
+[Fact]
+public void AccountCreate_MediumRevenue_SetsStandard()
+{
+    // Arrange
+    var account = new Account
+    {
+        Name = "Medium Corp",
+        Revenue = new Money(500000)
+    };
+
+    // Act
+    var createdId = _orgService.Create(account);
+
+    // Assert
+    var result = _orgService.Retrieve(
+        Account.EntityLogicalName,
+        createdId,
+        new ColumnSet(true)
+    ).ToEntity<Account>();
+
+    Assert.Equal(
+        Account_AccountCategoryCode.Standard,
+        result.AccountCategoryCode
+    );
+}
+
+[Fact]
+public void AccountCreate_LowRevenue_NoChange()
+{
+    // Arrange
+    var account = new Account
+    {
+        Name = "Small Corp",
+        Revenue = new Money(50000)
+    };
+
+    // Act
+    var createdId = _orgService.Create(account);
+
+    // Assert
+    var result = _orgService.Retrieve(
+        Account.EntityLogicalName,
+        createdId,
+        new ColumnSet(true)
+    ).ToEntity<Account>();
+
+    Assert.Null(result.AccountCategoryCode);
+}`}
+                  </SyntaxHighlighter>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-gradient-to-br from-slate-800 to-slate-900 p-8 rounded-xl border border-primary-500/30">
+              <h3 className="text-2xl font-bold mb-6 text-center gradient-text">Why This Approach Works</h3>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="bg-slate-900/50 p-5 rounded-lg border border-slate-700 hover:border-primary-500/50 transition-colors">
+                  <div className="flex items-start gap-3 mb-3">
+                    <div className="bg-primary-500/20 p-2 rounded">
+                      <Code2 size={20} className="text-primary-400" />
+                    </div>
+                    <h4 className="font-semibold text-white text-lg">Modern C# 12</h4>
+                  </div>
+                  <p className="text-slate-300 text-sm leading-relaxed">
+                    Primary constructor syntax eliminates boilerplate:
+                  </p>
+                  <code className="block mt-2 text-xs text-primary-300 bg-slate-950 p-2 rounded">
+                    AccountCategoryService(IOrganizationService svc)
+                  </code>
+                  <p className="text-slate-400 text-sm mt-2">
+                    No fields, no assignments—just clean DI.
+                  </p>
+                </div>
+
+                <div className="bg-slate-900/50 p-5 rounded-lg border border-slate-700 hover:border-primary-500/50 transition-colors">
+                  <div className="flex items-start gap-3 mb-3">
+                    <div className="bg-primary-500/20 p-2 rounded">
+                      <Zap size={20} className="text-primary-400" />
+                    </div>
+                    <h4 className="font-semibold text-white text-lg">Direct Registration</h4>
+                  </div>
+                  <p className="text-slate-300 text-sm leading-relaxed">
+                    No wrapper methods needed:
+                  </p>
+                  <code className="block mt-2 text-xs text-primary-300 bg-slate-950 p-2 rounded">
+                    RegisterPluginStep(..., Service.Execute)
+                  </code>
+                  <p className="text-slate-400 text-sm mt-2">
+                    Plugin class stays minimal—just 10 lines!
+                  </p>
+                </div>
+
+                <div className="bg-slate-900/50 p-5 rounded-lg border border-slate-700 hover:border-primary-500/50 transition-colors">
+                  <div className="flex items-start gap-3 mb-3">
+                    <div className="bg-secondary-500/20 p-2 rounded">
+                      <CheckCircle size={20} className="text-secondary-400" />
+                    </div>
+                    <h4 className="font-semibold text-white text-lg">Separation of Concerns</h4>
+                  </div>
+                  <p className="text-slate-300 text-sm leading-relaxed">
+                    Plugin = infrastructure<br/>
+                    Service = business logic
+                  </p>
+                  <p className="text-slate-400 text-sm mt-2">
+                    Each class has one job. Clean, testable, reusable.
+                  </p>
+                </div>
+
+                <div className="bg-slate-900/50 p-5 rounded-lg border border-slate-700 hover:border-primary-500/50 transition-colors">
+                  <div className="flex items-start gap-3 mb-3">
+                    <div className="bg-secondary-500/20 p-2 rounded">
+                      <TestTube size={20} className="text-secondary-400" />
+                    </div>
+                    <h4 className="font-semibold text-white text-lg">Built-in DI Container</h4>
+                  </div>
+                  <p className="text-slate-300 text-sm leading-relaxed">
+                    Override <code className="text-primary-400">ConfigureServices()</code>
+                  </p>
+                  <p className="text-slate-400 text-sm mt-2">
+                    Framework injects IOrganizationService, ITracingService, and your custom services automatically.
+                  </p>
+                </div>
+
+                <div className="bg-slate-900/50 p-5 rounded-lg border border-slate-700 hover:border-primary-500/50 transition-colors">
+                  <div className="flex items-start gap-3 mb-3">
+                    <div className="bg-primary-500/20 p-2 rounded">
+                      <Code2 size={20} className="text-primary-400" />
+                    </div>
+                    <h4 className="font-semibold text-white text-lg">Registration as Code</h4>
+                  </div>
+                  <p className="text-slate-300 text-sm leading-relaxed">
+                    All metadata in <code className="text-primary-400">RegisterPluginStep</code>
+                  </p>
+                  <p className="text-slate-400 text-sm mt-2">
+                    Extracted at build time. Deployed automatically. No Plugin Registration Tool!
+                  </p>
+                </div>
+
+                <div className="bg-slate-900/50 p-5 rounded-lg border border-slate-700 hover:border-primary-500/50 transition-colors">
+                  <div className="flex items-start gap-3 mb-3">
+                    <div className="bg-secondary-500/20 p-2 rounded">
+                      <TestTube size={20} className="text-secondary-400" />
+                    </div>
+                    <h4 className="font-semibold text-white text-lg">Test Like Production</h4>
+                  </div>
+                  <p className="text-slate-300 text-sm leading-relaxed">
+                    XrmMockup reads registration metadata
+                  </p>
+                  <p className="text-slate-400 text-sm mt-2">
+                    Call _orgService.Create()—plugin executes automatically with full DI support.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
