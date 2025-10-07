@@ -78,7 +78,7 @@ const PrincipleCard: React.FC<{
       <ul className="space-y-3">
         {benefits.map((benefit, idx) => (
           <li key={idx} className="flex items-start text-slate-400">
-            <span className="text-primary-500 mr-3 mt-1">•</span>
+            <span className="text-primary-500 mr-3">•</span>
             <span>{benefit}</span>
           </li>
         ))}
