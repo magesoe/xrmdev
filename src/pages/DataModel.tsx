@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Database, GitBranch, Shield, FileSearch } from 'lucide-react';
+import AvoidedApproach from '../components/AvoidedApproach';
 
 const DataModel: React.FC = () => {
   const [ref, inView] = useInView({
@@ -143,6 +144,87 @@ const DataModel: React.FC = () => {
                   <li className="list-disc">Validate that required fields and relationships are correct</li>
                   <li className="list-disc">Consider impact on existing data and code</li>
                 </ul>
+              </div>
+            </div>
+
+            <div className="mt-12">
+              <h3 className="text-2xl font-bold mb-6 text-center gradient-text">What We Explicitly Avoid</h3>
+              <p className="text-slate-300 text-center mb-6">
+                These are common approaches that we intentionally avoid in favor of code-first schema management:
+              </p>
+
+              <div className="space-y-4">
+                <AvoidedApproach
+                  title="Manual Schema Creation via Maker Portal"
+                  reasons={[
+                    'Clickops approach with no version control',
+                    'Changes aren\'t tracked or auditable',
+                    'No way to review schema changes before they\'re applied',
+                    'Difficult to replicate schema across environments',
+                    'Easy to create inconsistencies between environments',
+                    'Schema changes happen separately from code changes'
+                  ]}
+                />
+
+                <AvoidedApproach
+                  title="Clickops for Entity and Field Creation"
+                  reasons={[
+                    'Time-consuming manual process for each environment',
+                    'Prone to human error and typos',
+                    'No automated validation of naming conventions',
+                    'Can\'t be code reviewed or approved',
+                    'Documentation separate from implementation',
+                    'Multiple clicks required for simple changes'
+                  ]}
+                />
+
+                <AvoidedApproach
+                  title="No Version Control for Schema"
+                  reasons={[
+                    'No history of schema changes over time',
+                    'Can\'t identify who made changes or why',
+                    'Impossible to roll back schema changes easily',
+                    'No way to correlate schema changes with code changes',
+                    'Difficult to understand evolution of data model',
+                    'Lost context when developer leaves team'
+                  ]}
+                />
+
+                <AvoidedApproach
+                  title="Exporting Solutions Only for Deployment"
+                  reasons={[
+                    'Solution export happens after changes are made',
+                    'Large XML files difficult to review and diff',
+                    'Merge conflicts in solution files are painful',
+                    'Schema is defined by clicking, not by code',
+                    'Generated XML is not human-friendly',
+                    'Solution files include more than just schema'
+                  ]}
+                />
+
+                <AvoidedApproach
+                  title="Manual Early-Bound Class Generation"
+                  reasons={[
+                    'Time-consuming process that developers forget',
+                    'Generated classes quickly become out of sync',
+                    'No trigger to regenerate when schema changes',
+                    'Leads to runtime errors from stale type definitions',
+                    'Manual process doesn\'t scale with team size',
+                    'Easy to commit outdated generated files'
+                  ]}
+                />
+
+                <AvoidedApproach
+                  title="Schema Changes Without Code Review"
+                  reasons={[
+                    'Missing opportunity to validate naming conventions',
+                    'Can\'t review for best practices and patterns',
+                    'No discussion of impact on existing data',
+                    'Team not aware of schema changes',
+                    'Missed opportunity to catch mistakes early',
+                    'Schema quality depends on individual knowledge'
+                  ]}
+                />
               </div>
             </div>
           </div>

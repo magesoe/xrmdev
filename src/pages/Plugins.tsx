@@ -4,6 +4,7 @@ import { useInView } from 'react-intersection-observer';
 import { Code2, CheckCircle, Zap, TestTube } from 'lucide-react';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
+import AvoidedApproach from '../components/AvoidedApproach';
 
 const Plugins: React.FC = () => {
   const [ref, inView] = useInView({
@@ -396,6 +397,63 @@ public void AccountCreate_LowRevenue_NoChange()
                     Call _orgService.Create()—plugin executes automatically with full DI support.
                   </p>
                 </div>
+              </div>
+            </div>
+
+            <div className="mt-12">
+              <h3 className="text-2xl font-bold mb-6 text-center gradient-text">What We Explicitly Avoid</h3>
+              <p className="text-slate-300 text-center mb-6">
+                These are common approaches that we intentionally avoid in favor of the modern, code-first methodology:
+              </p>
+
+              <div className="space-y-4">
+                <AvoidedApproach
+                  title="Plugin Registration Tool (PRT)"
+                  reasons={[
+                    'Manual, error-prone process requiring point-and-click operations',
+                    'No version control - changes aren\'t tracked in source code',
+                    'Can\'t be code reviewed - registration happens outside the development workflow',
+                    'Difficult to replicate across environments consistently',
+                    'No compile-time validation of plugin steps',
+                    'Registration metadata lives in Dataverse instead of alongside your code'
+                  ]}
+                />
+
+                <AvoidedApproach
+                  title="IPlugin Interface with Execute() Override"
+                  reasons={[
+                    'Forces all plugin logic into a single Execute method, creating monolithic code',
+                    'No built-in dependency injection support',
+                    'Manual service provider resolution adds boilerplate',
+                    'Difficult to separate infrastructure concerns from business logic',
+                    'Testing requires mocking the entire plugin execution context',
+                    'Poor separation of concerns - registration and logic mixed together'
+                  ]}
+                />
+
+                <AvoidedApproach
+                  title="Storing Plugin Configuration in Dataverse UI"
+                  reasons={[
+                    'Configuration changes aren\'t tracked in version control',
+                    'No audit trail for who changed what and when',
+                    'Can\'t diff configuration changes in pull requests',
+                    'Difficult to promote configuration across environments',
+                    'Risk of configuration drift between environments',
+                    'Manual export/import process is error-prone'
+                  ]}
+                />
+
+                <AvoidedApproach
+                  title="Testing Only in Dataverse Environment"
+                  reasons={[
+                    'Slow feedback loop - must deploy to test',
+                    'Difficult to test edge cases and error conditions',
+                    'Can\'t easily run tests in CI/CD pipeline',
+                    'Debugging requires remote debugging or extensive logging',
+                    'Pollutes test environment with test data',
+                    'Expensive in time and cloud costs'
+                  ]}
+                />
               </div>
             </div>
           </div>

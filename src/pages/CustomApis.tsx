@@ -4,6 +4,7 @@ import { useInView } from 'react-intersection-observer';
 import { Workflow, Shield, Code, Database } from 'lucide-react';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
+import AvoidedApproach from '../components/AvoidedApproach';
 
 const CustomApis: React.FC = () => {
   const [ref, inView] = useInView({
@@ -369,6 +370,75 @@ public void CalculateRevenue_OutsideDateRange_Zero()
                     Identical behavior to production. No deployment needed.
                   </p>
                 </div>
+              </div>
+            </div>
+
+            <div className="mt-12">
+              <h3 className="text-2xl font-bold mb-6 text-center gradient-text">What We Explicitly Avoid</h3>
+              <p className="text-slate-300 text-center mb-6">
+                These are common approaches that we intentionally avoid in favor of modern, type-safe Custom API development:
+              </p>
+
+              <div className="space-y-4">
+                <AvoidedApproach
+                  title="Plugin Registration Tool for Custom API Registration"
+                  reasons={[
+                    'Manual process for defining API metadata and parameters',
+                    'No compile-time validation of parameter types or names',
+                    'Easy to create mismatches between code and registration',
+                    'Parameters defined separately from the code that uses them',
+                    'Difficult to maintain consistency across environments',
+                    'No way to code review API definitions'
+                  ]}
+                />
+
+                <AvoidedApproach
+                  title="Dataverse Maker Portal for API Creation"
+                  reasons={[
+                    'Clickops approach with no version control',
+                    'Changes aren\'t tracked or auditable',
+                    'Can\'t be included in pull requests for review',
+                    'Prone to human error during manual configuration',
+                    'No automated way to replicate across environments',
+                    'API definitions live separately from implementation'
+                  ]}
+                />
+
+                <AvoidedApproach
+                  title="Loosely-Typed Parameter Handling"
+                  reasons={[
+                    'Runtime errors from parameter type mismatches',
+                    'No intellisense when working with parameters',
+                    'Manual casting required throughout the code',
+                    'Easy to misspell parameter names without detection',
+                    'Difficult to refactor when parameter types change',
+                    'Testing must cover all possible type mismatches'
+                  ]}
+                />
+
+                <AvoidedApproach
+                  title="Manual Security Configuration"
+                  reasons={[
+                    'Security requirements not visible in code',
+                    'Easy to forget to configure privilege checks',
+                    'No compile-time validation of security settings',
+                    'Risk of security drift between environments',
+                    'Difficult to audit security across all APIs',
+                    'Changes to security not tracked in version control'
+                  ]}
+                />
+
+                <AvoidedApproach
+                  title="Testing Only via HTTP Calls"
+                  reasons={[
+                    'Requires deployed environment to run tests',
+                    'Slow feedback loop for development',
+                    'Difficult to test error conditions and edge cases',
+                    'Can\'t easily run in CI/CD pipeline',
+                    'Authentication setup adds complexity',
+                    'Network issues can cause flaky tests'
+                  ]}
+                />
               </div>
             </div>
           </div>

@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { FileCode, Layers, CheckSquare, Sparkles } from 'lucide-react';
+import AvoidedApproach from '../components/AvoidedApproach';
 
 const FormScripts: React.FC = () => {
   const [ref, inView] = useInView({
@@ -107,6 +108,87 @@ const FormScripts: React.FC = () => {
                   <li className="list-disc">Catch common mistakes before deployment</li>
                   <li className="list-disc">Enforce team coding standards automatically</li>
                 </ul>
+              </div>
+            </div>
+
+            <div className="mt-12 max-w-6xl mx-auto">
+              <h3 className="text-2xl font-bold mb-6 text-center gradient-text">What We Explicitly Avoid</h3>
+              <p className="text-slate-300 text-center mb-6">
+                These are common approaches that we intentionally avoid in favor of modern, type-safe form script development:
+              </p>
+
+              <div className="space-y-4">
+                <AvoidedApproach
+                  title="Plain JavaScript Without Types"
+                  reasons={[
+                    'No compile-time validation of field names or types',
+                    'Easy to reference fields that don\'t exist on the form',
+                    'No intellisense for form context, fields, or methods',
+                    'Runtime errors from typos in field names',
+                    'Difficult to refactor when form structure changes',
+                    'No way to catch errors before deployment'
+                  ]}
+                />
+
+                <AvoidedApproach
+                  title="Manual Web Resource Upload via UI"
+                  reasons={[
+                    'Manual process prone to human error',
+                    'Easy to forget to upload changes after local edits',
+                    'No automated deployment pipeline',
+                    'Difficult to coordinate deployments across environments',
+                    'Changes not tied to source control commits',
+                    'Risk of deploying wrong version or outdated code'
+                  ]}
+                />
+
+                <AvoidedApproach
+                  title="Directly Editing Web Resources in Dataverse"
+                  reasons={[
+                    'Changes not tracked in version control',
+                    'No code review process for changes',
+                    'Can\'t diff changes or roll back easily',
+                    'Multiple developers can overwrite each other\'s work',
+                    'No local development or testing workflow',
+                    'Modern IDE features (linting, formatting) unavailable'
+                  ]}
+                />
+
+                <AvoidedApproach
+                  title="Separate Form Scripts Per Environment"
+                  reasons={[
+                    'Code divergence between dev, test, and production',
+                    'Difficult to maintain consistency across environments',
+                    'Promotes environment-specific hacks and workarounds',
+                    'No single source of truth for form logic',
+                    'Hard to track which version is deployed where',
+                    'Testing in lower environments doesn\'t match production'
+                  ]}
+                />
+
+                <AvoidedApproach
+                  title="Generating Types Manually"
+                  reasons={[
+                    'Time-consuming and error-prone process',
+                    'Types quickly become out of sync with environment',
+                    'Easy to miss new fields or forms',
+                    'No automation means types are often neglected',
+                    'Requires manual maintenance after every schema change',
+                    'Leads to false sense of type safety with stale definitions'
+                  ]}
+                />
+
+                <AvoidedApproach
+                  title="Embedding Business Logic in Form Scripts"
+                  reasons={[
+                    'Business logic can\'t be reused in plugins or APIs',
+                    'Bypassing form allows business rules to be skipped',
+                    'Difficult to test complex logic without form context',
+                    'Client-side execution can be disabled or manipulated',
+                    'Performance impact of running logic in browser',
+                    'Security issues from exposing logic client-side'
+                  ]}
+                />
               </div>
             </div>
           </div>
