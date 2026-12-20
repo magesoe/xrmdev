@@ -17,6 +17,13 @@ export const pages = {
     image: 'field-notes',
     type: 'website',
   },
+  dataverse: {
+    path: '/field-notes/dataverse-mcp-and-the-missing-layer',
+    title: 'Dataverse MCP and the missing layer',
+    description: 'Why I put a CLI between my coding agent and Dataverse, and how I can review a change today and apply exactly that plan tomorrow.',
+    image: 'dataverse-mcp',
+    type: 'article',
+  },
   essay: {
     path: '/field-notes/the-signal-in-the-noise',
     title: `${intro.title} ${intro.em}`,

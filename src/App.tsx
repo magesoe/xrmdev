@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { Wave } from './components/Atmosphere';
 import { Current } from './components/Current';
+import { DataverseNote } from './components/DataverseNote';
 import { chapters } from './essay';
 import { pageFor, pages } from './pages';
 
@@ -351,6 +352,15 @@ function FieldNotes() {
         <p>By Magnus Gether Sørensen</p>
       </div>
       <article className="feature block">
+        <img src="/5.webp" alt="" />
+        <div className="label">Coding agents / Dataverse</div>
+        <h2>Dataverse MCP<br /><em>and the missing layer</em></h2>
+        <p>{pages.dataverse.description}</p>
+        <a href={pages.dataverse.path} className="outline" aria-label={`Read the note: ${pages.dataverse.title}`}>
+          Read the note <ArrowRight size={17} />
+        </a>
+      </article>
+      <article className="feature block">
         <img src="/4.webp" alt="" />
         <div className="label">{label}</div>
         <h2>
@@ -480,6 +490,7 @@ export default function App() {
       document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
     }
   }, [page]);
+  if (page === pages.dataverse) return <main><Header inNotes /><DataverseNote /></main>;
   if (page === pages.essay) return <Essay />;
   if (page === pages.notes) return <FieldNotes />;
   return <Home />;
