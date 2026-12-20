@@ -610,6 +610,11 @@ p + p {
 #field-notes .feature {
   padding-top: clamp(56px, 9svh, 124px);
 }
+#field-notes .feature a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
 .feature p {
   max-width: 28em;
 }

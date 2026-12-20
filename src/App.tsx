@@ -14,6 +14,9 @@ import { Wave } from './components/Atmosphere';
 import { Current } from './components/Current';
 import { chapters } from './essay';
 
+const notesPath = '/field-notes';
+const essayPath = '/field-notes/the-signal-in-the-noise';
+
 const sessions = [
   {
     title: 'Brain Drain',
@@ -56,8 +59,8 @@ const sessions = [
 
 function Brand() {
   return (
-    <a href="#home" className="brand">
-      <img src="./favicon.svg" alt="" />
+    <a href="/#home" className="brand">
+      <img src="/favicon.svg" alt="" />
       xrm.dev
     </a>
   );
@@ -76,14 +79,14 @@ function Header({ inNotes = false }) {
     >
       <Brand />
       <nav className={menu ? 'open' : ''} aria-label="Main">
-        <a href="#factory">The factory</a>
-        <a href="#sessions">Sessions</a>
-        <a href="#field-notes" aria-current={inNotes ? 'page' : undefined}>
+        <a href="/#factory">The factory</a>
+        <a href="/#sessions">Sessions</a>
+        <a href={notesPath} aria-current={inNotes ? 'page' : undefined}>
             Field notes
           </a>
-        <a href="#about">About me</a>
+        <a href="/#about">About me</a>
       </nav>
-      <a className="outline" href="#about">
+      <a className="outline" href="/#about">
         Get in touch <ArrowUpRight size={17} />
       </a>
       <button
@@ -168,7 +171,7 @@ function Factory() {
         </section>
       </div>
       <section className="feature block factory-design">
-        <img src="./3.webp" loading="lazy" alt="" />
+        <img src="/3.webp" loading="lazy" alt="" />
         <div className="label">The working day</div>
         <h2>More time to <em>change my mind.</em></h2>
         <p>
@@ -235,17 +238,17 @@ function Home() {
             afford to spend more time designing it.
           </p>
           <div className="actions">
-            <a className="primary" href="#sessions">
+            <a className="primary" href="/#sessions">
               Explore sessions <ArrowRight size={18} />
             </a>
-            <a href="#field-notes">
+            <a href={notesPath}>
               <BookOpen size={18} />
               Read field notes
             </a>
           </div>
         </div>
         <div className="bottom">
-          <a className="scroll" href="#factory">
+          <a className="scroll" href="/#factory">
             <span>
               <ArrowDown size={19} />
             </span>{' '}
@@ -263,7 +266,7 @@ function Home() {
         <div className="offers">
           {sessions.map(({ title, time, price, unit, text, outcomes, art }) => (
             <article key={title} className="offer">
-              <img src={`./${art}.webp`} alt="" loading="lazy" />
+              <img src={`/${art}.webp`} alt="" loading="lazy" />
               <span className="duration">
                 <Clock size={16} />
                 {time}
@@ -294,14 +297,14 @@ function Home() {
         </div>
       </section>
       <section className="feature block">
-        <img src="./4.webp" loading="lazy" alt="" />
+        <img src="/4.webp" loading="lazy" alt="" />
         <h2>Field <em>notes</em></h2>
         <p>
           The front page is what I think today. When an experiment changes
           how I work, or I have to take back a piece of advice I’ve been giving
           people for years, I write about it here.
         </p>
-        <a href="#field-notes" className="outline">
+        <a href={notesPath} className="outline">
           Read field notes <ArrowRight size={17} />
         </a>
       </section>
@@ -330,7 +333,7 @@ function Home() {
         </div>
         <div className="signoff">
           <Brand />
-          <a className="scroll" href="#home">Back to top <span><ArrowUp size={19} /></span></a>
+          <a className="scroll" href="/#home">Back to top <span><ArrowUp size={19} /></span></a>
         </div>
       </footer>
     </main>
@@ -338,7 +341,7 @@ function Home() {
 }
 
 function FieldNotes() {
-  const { id, title, em, label, paragraphs } = chapters[0];
+  const { title, em, label, paragraphs } = chapters[0];
   return (
     <main id="field-notes">
       <Header inNotes />
@@ -347,7 +350,7 @@ function FieldNotes() {
         <p>By Magnus Gether Sørensen</p>
       </div>
       <article className="feature block">
-        <img src="./4.webp" alt="" />
+        <img src="/4.webp" alt="" />
         <div className="label">{label}</div>
         <h2>
           {title}
@@ -355,7 +358,11 @@ function FieldNotes() {
           <em>{em}</em>
         </h2>
         <p>{paragraphs[0]}</p>
-        <a href={'#' + id} className="outline">
+        <a
+          href={essayPath}
+          className="outline"
+          aria-label={`Read the essay: ${title} ${em}`}
+        >
           Read the essay <ArrowRight size={17} />
         </a>
       </article>
@@ -392,19 +399,19 @@ function Essay() {
             key={c.id}
             aria-current={current === i ? 'location' : undefined}
             onClick={() => dialog.current?.close()}
-            href={'#' + c.id}
+            href={i === 0 ? essayPath : '#' + c.id}
           >
             0{i} &nbsp; {c.title} {c.em}
           </a>
         ))}
-        <a href="#field-notes">Back to field notes</a>
+        <a href={notesPath}>Back to field notes</a>
       </dialog>
       <Current essay />
       {chapters.map(({ id, title, em, label, paragraphs }, i) => {
         const Title = i === 0 ? 'h1' : 'h2';
         return (
           <section key={id} id={id}>
-            {i === 0 ? <Wave /> : <img className="essay-art" src={`./${i}.webp`} alt="" />}
+            {i === 0 ? <Wave /> : <img className="essay-art" src={`/${i}.webp`} alt="" />}
             <div>
               <div className="label">{label}</div>
               <Title>
@@ -424,7 +431,7 @@ function Essay() {
           <h2>
             <em>Sorry about the noise.</em>
           </h2>
-          <a className="outline" href="#field-notes">
+          <a className="outline" href={notesPath}>
             Back to field notes <ArrowRight size={17} />
           </a>
         </div>
@@ -453,7 +460,7 @@ function Essay() {
               <a
                 aria-label={c.title + ' ' + c.em}
                 key={c.id}
-                href={'#' + c.id}
+                href={i === 0 ? essayPath : '#' + c.id}
                 aria-current={i === current ? 'location' : undefined}
               />
             ))}
@@ -466,8 +473,10 @@ function Essay() {
 }
 
 function currentPage(): keyof typeof titles {
-  if (location.hash.startsWith('#note-')) return 'essay';
-  return location.hash === '#field-notes' ? 'notes' : 'home';
+  const path = location.pathname.replace(/\/$/, '');
+  if (path === essayPath) return 'essay';
+  if (path === notesPath) return 'notes';
+  return 'home';
 }
 
 const titles = {
@@ -477,15 +486,12 @@ const titles = {
 };
 
 export default function App() {
-  const [page, setPage] = useState(currentPage);
+  const page = currentPage();
   useLayoutEffect(() => {
-    const change = () => setPage(currentPage());
-    window.addEventListener('hashchange', change);
     document.title = titles[page];
-    document
-      .getElementById(location.hash.slice(1) || 'home')
-      ?.scrollIntoView({ behavior: 'instant' });
-    return () => window.removeEventListener('hashchange', change);
+    if (location.hash) {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+    }
   }, [page]);
   if (page === 'essay') return <Essay />;
   if (page === 'notes') return <FieldNotes />;
