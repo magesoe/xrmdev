@@ -11,6 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { Wave } from './components/Atmosphere';
+import { Current } from './components/Current';
 import { chapters } from './essay';
 
 const sessions = [
@@ -33,7 +34,7 @@ const sessions = [
     art: 2,
     text: 'I’ll show you how I work with coding agents. I’m particularly interested in the bit where somebody says, “That wouldn’t work here.”',
     outcomes: [
-      'Live Dataverse examples. We look at my code, not yours.',
+      'Live Dataverse examples from a project I can share.',
       'We compare how we build, test and review changes.',
       'Bring your questions. We’ll talk through what gets in your way.',
     ],
@@ -62,39 +63,165 @@ function Brand() {
   );
 }
 
-function Home() {
+function Header({ inNotes = false }) {
   const [menu, setMenu] = useState(false);
   return (
+    <header
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') setMenu(false);
+      }}
+      onClick={(e) => {
+        if ((e.target as Element).closest('a')) setMenu(false);
+      }}
+    >
+      <Brand />
+      <nav className={menu ? 'open' : ''} aria-label="Main">
+        <a href="#factory">The factory</a>
+        <a href="#sessions">Sessions</a>
+        <a href="#field-notes" aria-current={inNotes ? 'page' : undefined}>
+            Field notes
+          </a>
+        <a href="#about">About me</a>
+      </nav>
+      <a className="outline" href="#about">
+        Get in touch <ArrowUpRight size={17} />
+      </a>
+      <button
+        className="menu"
+        aria-expanded={menu}
+        aria-label="Toggle navigation"
+        onClick={() => setMenu(!menu)}
+      >
+        {menu ? <X /> : <Menu />}
+      </button>
+    </header>
+  );
+}
+
+function Factory() {
+  return (
+    <>
+      <section className="split block" id="factory">
+        <div>
+          <div className="label">The factory</div>
+          <h2>
+            Take away the agents. <em>I’d keep the factory.</em>
+          </h2>
+        </div>
+        <div>
+          <p>
+            I’ve spent years building tools to make developing for the Power
+            Platform feel like ordinary .NET development. I did it because
+            that’s how I like to work.
+          </p>
+          <p>As it turns out, coding agents rather like it too.</p>
+          <p>
+            My factory is everything I’ve built around the job of making
+            software. Some tools do work we used to do by hand, like creating
+            tables, forms and views. Others let us run the whole application
+            locally and check every change before it reaches a customer.
+          </p>
+          <p>
+            If an agent struggles with a task, I’m usually more interested in
+            what I can improve in the factory than in finding a cleverer agent.
+          </p>
+        </div>
+      </section>
+      <div className="factory-practice split block">
+        <section>
+          <div className="label">Quality & access</div>
+          <h2>Instructions are <em>suggestions.</em></h2>
+          <p>
+            I could delete every instruction I’ve written for my agents tomorrow.
+            I’d rather not. Paying an agent to rediscover how the project works
+            every morning gets expensive.
+          </p>
+          <p>
+            But if a piece of code breaks an architectural rule, I want the
+            build to fail. We’ve written our own checks for Dataverse so the
+            same rules apply to me, my colleagues and the cheapest model I can
+            find.
+          </p>
+          <p>
+            And if an agent shouldn’t have access to a customer’s environment,
+            I don’t ask it to stay out. I don’t give it access.
+          </p>
+        </section>
+        <section>
+          <div className="label">Local development</div>
+          <h2>Dataverse on <em>my laptop.</em></h2>
+          <p>
+            I can open a model-driven app in my browser, save a record and
+            check what happens all the way through to an Azure integration.
+            So can my agent.
+          </p>
+          <p>
+            We built a local renderer for the app and a working simulation of
+            Dataverse behind it. That lets us test the whole flow without
+            connecting to a Dataverse environment.
+          </p>
+          <p>
+            Everyone on the team can run their own copy. We still have to talk
+            to each other when we change the same thing. We don’t have to take
+            turns testing it.
+          </p>
+        </section>
+      </div>
+      <section className="feature block factory-design">
+        <img src="./3.webp" loading="lazy" alt="" />
+        <div className="label">The working day</div>
+        <h2>More time to <em>change my mind.</em></h2>
+        <p>
+          I used to put a fairly strict limit on how long I’d spend thinking
+          about a data model. We did, after all, have to build the thing as well.
+        </p>
+        <p>
+          Now I can try an idea and often have something to look at in minutes.
+          I usually have four or five small changes in progress. That seems to
+          be about the size of my own context window.
+        </p>
+        <p>
+          Every check can pass and we can still have built entirely the wrong
+          thing. That’s why I like to show a change to the people who’ll use it
+          while it’s still cheap to change my mind.
+        </p>
+      </section>
+      <section className="split block factory-outlook">
+        <div>
+          <div className="label">Where I stand</div>
+          <h2>A solved <em>problem.</em></h2>
+        </div>
+        <div>
+          <p>
+            Can a team use coding agents to build Power Platform software
+            they’ll still be happy to maintain six months from now? As far as
+            I’m concerned, we’ve solved that one.
+          </p>
+          <p>
+            I still spend a good part of my week improving the factory. If
+            you’d like to work it out for yourself, you can follow the tools
+            we build at Context&.
+          </p>
+          <a href="https://github.com/context-and-oss">
+            Explore our open-source tools <ArrowUpRight size={17} />
+          </a>
+          <p>
+            If you’d like a head start, tell me what slows your team down. I’ll tell you
+            what I’d change first and why.
+          </p>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function Home() {
+  return (
     <main id="home">
+      <Current />
       <section className="hero">
         <Wave />
-        <header
-          onKeyDown={(e) => {
-            if (e.key === 'Escape') setMenu(false);
-          }}
-          onClick={(e) => {
-            if ((e.target as Element).closest('a')) setMenu(false);
-          }}
-        >
-          <Brand />
-          <nav className={menu ? 'open' : ''} aria-label="Main">
-            <a href="#factory">The factory</a>
-            <a href="#sessions">Sessions</a>
-            <a href="#note-intro">Field notes</a>
-            <a href="#about">About me</a>
-          </nav>
-          <a className="outline" href="#about">
-            Get in touch <ArrowUpRight size={17} />
-          </a>
-          <button
-            className="menu"
-            aria-expanded={menu}
-            aria-label="Toggle navigation"
-            onClick={() => setMenu(!menu)}
-          >
-            {menu ? <X /> : <Menu />}
-          </button>
-        </header>
+        <Header />
         <div className="intro">
           <div className="label">Agentic engineering</div>
           <h1>
@@ -103,15 +230,15 @@ function Home() {
             <em>for the Power Platform</em>
           </h1>
           <p>
-            I help teams build software for Dataverse and Dynamics 365 with
-            coding agents. The sort of software they’ll still be happy to
-            maintain six months from now.
+            I’m Magnus Gether Sørensen. I help teams use coding agents to build
+            software for Dataverse and Dynamics 365. My favourite part? We can
+            afford to spend more time designing it.
           </p>
           <div className="actions">
             <a className="primary" href="#sessions">
               Explore sessions <ArrowRight size={18} />
             </a>
-            <a href="#note-intro">
+            <a href="#field-notes">
               <BookOpen size={18} />
               Read field notes
             </a>
@@ -126,38 +253,7 @@ function Home() {
           </a>
         </div>
       </section>
-      <section className="split block" id="factory">
-        <div>
-          <div className="label">The factory</div>
-          <h2>
-            “It’s only
-            <br />
-            <em>one field.”</em>
-          </h2>
-        </div>
-        <div>
-          <p>
-            It is. And I’m quite happy to let a coding agent add it to the
-            account form in Dynamics 365. I’m a little more interested in what
-            happens next.
-          </p>
-          <p>
-            Who regenerates the types from Dataverse? Who checks the plug-in
-            that runs when you save the account? And how do we know the field
-            made it into the solution we’re about to ship?
-          </p>
-          <p>
-            If I can give you a perfectly good answer to all three questions, it
-            seems a bit silly to have you ask them every time.
-          </p>
-          <p>
-            So we give the agent a command to regenerate the types. We run the
-            tests and check the solution on every change. You get to review what
-            changed and decide whether it makes sense.
-          </p>
-          <p>That’s what I mean by a software factory.</p>
-        </div>
-      </section>
+      <Factory />
       <section id="sessions" className="block">
         <div className="label">Sessions & workshops</div>
         <h2>
@@ -199,19 +295,14 @@ function Home() {
       </section>
       <section className="feature block">
         <img src="./4.webp" loading="lazy" alt="" />
-        <div className="label">Field notes &nbsp; / &nbsp; 01</div>
-        <h2>
-          The Signal
-          <br />
-          <em>in the Noise</em>
-        </h2>
+        <h2>Field <em>notes</em></h2>
         <p>
-          I teach people to use coding agents.
-          <br />
-          I’m glad I don’t have to learn this stuff today.
+          The front page is what I think today. When an experiment changes
+          how I work, or I have to take back a piece of advice I’ve been giving
+          people for years, I write about it here.
         </p>
-        <a href="#note-intro" className="outline">
-          Read the essay <ArrowRight size={17} />
+        <a href="#field-notes" className="outline">
+          Read field notes <ArrowRight size={17} />
         </a>
       </section>
       <footer className="block split" id="about">
@@ -246,6 +337,32 @@ function Home() {
   );
 }
 
+function FieldNotes() {
+  const { id, title, em, label, paragraphs } = chapters[0];
+  return (
+    <main id="field-notes">
+      <Header inNotes />
+      <div className="notes-heading">
+        <h1>Field <em>notes</em></h1>
+        <p>By Magnus Gether Sørensen</p>
+      </div>
+      <article className="feature block">
+        <img src="./4.webp" alt="" />
+        <div className="label">{label}</div>
+        <h2>
+          {title}
+          <br />
+          <em>{em}</em>
+        </h2>
+        <p>{paragraphs[0]}</p>
+        <a href={'#' + id} className="outline">
+          Read the essay <ArrowRight size={17} />
+        </a>
+      </article>
+    </main>
+  );
+}
+
 function Essay() {
   const [current, setCurrent] = useState(0);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -265,13 +382,7 @@ function Essay() {
   const end = current === chapters.length;
   return (
     <main className="essay">
-      <header>
-        <Brand />
-
-        <button onClick={() => dialog.current?.showModal()}>
-          Chapters <Menu size={20} />
-        </button>
-      </header>
+      <Header inNotes />
       <dialog ref={dialog} aria-label="Chapters">
         <button aria-label="Close" onClick={() => dialog.current?.close()}>
           <X />
@@ -286,19 +397,14 @@ function Essay() {
             0{i} &nbsp; {c.title} {c.em}
           </a>
         ))}
-        <a href="#home">Back to xrm.dev</a>
+        <a href="#field-notes">Back to field notes</a>
       </dialog>
-      <div className="backdrop">
-        {!current ? (
-          <Wave />
-        ) : (
-          !end && <img key={current} src={`./${current}.webp`} alt="" />
-        )}
-      </div>
+      <Current essay />
       {chapters.map(({ id, title, em, label, paragraphs }, i) => {
         const Title = i === 0 ? 'h1' : 'h2';
         return (
           <section key={id} id={id}>
+            {i === 0 ? <Wave /> : <img className="essay-art" src={`./${i}.webp`} alt="" />}
             <div>
               <div className="label">{label}</div>
               <Title>
@@ -318,8 +424,8 @@ function Essay() {
           <h2>
             <em>Sorry about the noise.</em>
           </h2>
-          <a className="outline" href="#home">
-            Back to xrm.dev <ArrowRight size={17} />
+          <a className="outline" href="#field-notes">
+            Back to field notes <ArrowRight size={17} />
           </a>
         </div>
       </section>
@@ -338,6 +444,9 @@ function Essay() {
                 ? 'Closing note'
                 : 'Next chapter'}
           </a>
+          <button onClick={() => dialog.current?.showModal()}>
+            Chapters <BookOpen size={18} />
+          </button>
           <nav aria-label="Reading progress">
             0{current}
             {chapters.map((c, i) => (
@@ -356,19 +465,29 @@ function Essay() {
   );
 }
 
-const reading = () => location.hash.startsWith('#note-');
+function currentPage(): keyof typeof titles {
+  if (location.hash.startsWith('#note-')) return 'essay';
+  return location.hash === '#field-notes' ? 'notes' : 'home';
+}
+
+const titles = {
+  home: 'Software factories for the Power Platform · xrm.dev',
+  notes: 'Field notes · xrm.dev',
+  essay: 'The Signal in the Noise · Field notes · xrm.dev',
+};
+
 export default function App() {
-  const [essay, setEssay] = useState(reading);
+  const [page, setPage] = useState(currentPage);
   useLayoutEffect(() => {
-    const change = () => setEssay(reading());
+    const change = () => setPage(currentPage());
     window.addEventListener('hashchange', change);
-    document.title = essay
-      ? 'The Signal in the Noise · Field notes · xrm.dev'
-      : 'Software factories for the Power Platform · xrm.dev';
+    document.title = titles[page];
     document
-      .getElementById(location.hash.slice(1))
+      .getElementById(location.hash.slice(1) || 'home')
       ?.scrollIntoView({ behavior: 'instant' });
     return () => window.removeEventListener('hashchange', change);
-  }, [essay]);
-  return essay ? <Essay /> : <Home />;
+  }, [page]);
+  if (page === 'essay') return <Essay />;
+  if (page === 'notes') return <FieldNotes />;
+  return <Home />;
 }
