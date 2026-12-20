@@ -1,8 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
-  stroke="#b91c1c" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-  <path d="M4 8l2.1-.6c.5-.1 1-.6 1.4-1.1l3.6-4.3a1 1 0 0 1 1.5 0l3.3 4.3c.4.5.9 1 1.4 1.1L19 8" />
-  <path d="M6.8 12l-2.9 8.2a.9.9 0 0 0 1.2 1.1L12 18l6.9 3.3a.9.9 0 0 0 1.2-1.1L17.2 12" />
-  <path d="M12 2v16" strokeDasharray="2 2" />
-  <path d="M5 8h14" />
-  <path d="M5 12h14" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>xrm.dev</title>
+  <defs>
+    <linearGradient id="fold" x1="8" y1="11" x2="53" y2="53" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#bcf4ff"/><stop offset=".32" stop-color="#75a4c4"/><stop offset=".54" stop-color="#254666"/><stop offset=".84" stop-color="#83b7d0"/><stop offset="1" stop-color="#bce4fb"/>
+    </linearGradient>
+    <linearGradient id="crest" x1="2" y1="54" x2="47" y2="13" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5ccbbd"/><stop offset=".53" stop-color="#dcfff5"/><stop offset="1" stop-color="#87ead2"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#fold)" d="M3 10h12c21 0 25 33 47 44H49C28 54 24 21 3 10Z"/>
+  <path fill="url(#crest)" d="M1 54C19 45 25 18 42 12v14C32 36 28 54 12 54Z"/>
+  <path fill="#a4efdd" d="M46 10h9v9h-9z"/>
+  <path fill="#84bbd6" d="M46 23h6v6h-6z"/>
+  <path fill="#defff3" d="M59 4h5v5h-5z"/>
 </svg>
