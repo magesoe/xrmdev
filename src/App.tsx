@@ -62,39 +62,47 @@ function Brand() {
   );
 }
 
-function Home() {
+function Header({ inNotes = false }) {
   const [menu, setMenu] = useState(false);
+  return (
+    <header
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') setMenu(false);
+      }}
+      onClick={(e) => {
+        if ((e.target as Element).closest('a')) setMenu(false);
+      }}
+    >
+      <Brand />
+      <nav className={menu ? 'open' : ''} aria-label="Main">
+        <a href="#factory">The factory</a>
+        <a href="#sessions">Sessions</a>
+        <a href="#field-notes" aria-current={inNotes ? 'page' : undefined}>
+            Field notes
+          </a>
+        <a href="#about">About me</a>
+      </nav>
+      <a className="outline" href="#about">
+        Get in touch <ArrowUpRight size={17} />
+      </a>
+      <button
+        className="menu"
+        aria-expanded={menu}
+        aria-label="Toggle navigation"
+        onClick={() => setMenu(!menu)}
+      >
+        {menu ? <X /> : <Menu />}
+      </button>
+    </header>
+  );
+}
+
+function Home() {
   return (
     <main id="home">
       <section className="hero">
         <Wave />
-        <header
-          onKeyDown={(e) => {
-            if (e.key === 'Escape') setMenu(false);
-          }}
-          onClick={(e) => {
-            if ((e.target as Element).closest('a')) setMenu(false);
-          }}
-        >
-          <Brand />
-          <nav className={menu ? 'open' : ''} aria-label="Main">
-            <a href="#factory">The factory</a>
-            <a href="#sessions">Sessions</a>
-            <a href="#note-intro">Field notes</a>
-            <a href="#about">About me</a>
-          </nav>
-          <a className="outline" href="#about">
-            Get in touch <ArrowUpRight size={17} />
-          </a>
-          <button
-            className="menu"
-            aria-expanded={menu}
-            aria-label="Toggle navigation"
-            onClick={() => setMenu(!menu)}
-          >
-            {menu ? <X /> : <Menu />}
-          </button>
-        </header>
+        <Header />
         <div className="intro">
           <div className="label">Agentic engineering</div>
           <h1>
@@ -111,7 +119,7 @@ function Home() {
             <a className="primary" href="#sessions">
               Explore sessions <ArrowRight size={18} />
             </a>
-            <a href="#note-intro">
+            <a href="#field-notes">
               <BookOpen size={18} />
               Read field notes
             </a>
@@ -199,19 +207,14 @@ function Home() {
       </section>
       <section className="feature block">
         <img src="./4.webp" loading="lazy" alt="" />
-        <div className="label">Field notes &nbsp; / &nbsp; 01</div>
-        <h2>
-          The Signal
-          <br />
-          <em>in the Noise</em>
-        </h2>
+        <h2>Field <em>notes</em></h2>
         <p>
-          I teach people to use coding agents.
-          <br />
-          I’m glad I don’t have to learn this stuff today.
+          This is where I blog about working with coding agents on the Power
+          Platform. I write down what worked, what went wrong and the bits of
+          my own advice I’ve had to take back.
         </p>
-        <a href="#note-intro" className="outline">
-          Read the essay <ArrowRight size={17} />
+        <a href="#field-notes" className="outline">
+          Read field notes <ArrowRight size={17} />
         </a>
       </section>
       <footer className="block split" id="about">
@@ -246,6 +249,32 @@ function Home() {
   );
 }
 
+function FieldNotes() {
+  const { id, title, em, label, paragraphs } = chapters[0];
+  return (
+    <main id="field-notes">
+      <Header inNotes />
+      <div className="notes-heading">
+        <h1>Field <em>notes</em></h1>
+        <p>By Magnus Gether Sørensen</p>
+      </div>
+      <article className="feature block">
+        <img src="./4.webp" alt="" />
+        <div className="label">{label}</div>
+        <h2>
+          {title}
+          <br />
+          <em>{em}</em>
+        </h2>
+        <p>{paragraphs[0]}</p>
+        <a href={'#' + id} className="outline">
+          Read the essay <ArrowRight size={17} />
+        </a>
+      </article>
+    </main>
+  );
+}
+
 function Essay() {
   const [current, setCurrent] = useState(0);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -265,13 +294,7 @@ function Essay() {
   const end = current === chapters.length;
   return (
     <main className="essay">
-      <header>
-        <Brand />
-
-        <button onClick={() => dialog.current?.showModal()}>
-          Chapters <Menu size={20} />
-        </button>
-      </header>
+      <Header inNotes />
       <dialog ref={dialog} aria-label="Chapters">
         <button aria-label="Close" onClick={() => dialog.current?.close()}>
           <X />
@@ -286,7 +309,7 @@ function Essay() {
             0{i} &nbsp; {c.title} {c.em}
           </a>
         ))}
-        <a href="#home">Back to xrm.dev</a>
+        <a href="#field-notes">Back to field notes</a>
       </dialog>
       <div className="backdrop">
         {!current ? (
@@ -318,8 +341,8 @@ function Essay() {
           <h2>
             <em>Sorry about the noise.</em>
           </h2>
-          <a className="outline" href="#home">
-            Back to xrm.dev <ArrowRight size={17} />
+          <a className="outline" href="#field-notes">
+            Back to field notes <ArrowRight size={17} />
           </a>
         </div>
       </section>
@@ -338,6 +361,9 @@ function Essay() {
                 ? 'Closing note'
                 : 'Next chapter'}
           </a>
+          <button onClick={() => dialog.current?.showModal()}>
+            Chapters <BookOpen size={18} />
+          </button>
           <nav aria-label="Reading progress">
             0{current}
             {chapters.map((c, i) => (
@@ -356,19 +382,29 @@ function Essay() {
   );
 }
 
-const reading = () => location.hash.startsWith('#note-');
+function currentPage(): keyof typeof titles {
+  if (location.hash.startsWith('#note-')) return 'essay';
+  return location.hash === '#field-notes' ? 'notes' : 'home';
+}
+
+const titles = {
+  home: 'Software factories for the Power Platform · xrm.dev',
+  notes: 'Field notes · xrm.dev',
+  essay: 'The Signal in the Noise · Field notes · xrm.dev',
+};
+
 export default function App() {
-  const [essay, setEssay] = useState(reading);
+  const [page, setPage] = useState(currentPage);
   useLayoutEffect(() => {
-    const change = () => setEssay(reading());
+    const change = () => setPage(currentPage());
     window.addEventListener('hashchange', change);
-    document.title = essay
-      ? 'The Signal in the Noise · Field notes · xrm.dev'
-      : 'Software factories for the Power Platform · xrm.dev';
+    document.title = titles[page];
     document
-      .getElementById(location.hash.slice(1))
+      .getElementById(location.hash.slice(1) || 'home')
       ?.scrollIntoView({ behavior: 'instant' });
     return () => window.removeEventListener('hashchange', change);
-  }, [essay]);
-  return essay ? <Essay /> : <Home />;
+  }, [page]);
+  if (page === 'essay') return <Essay />;
+  if (page === 'notes') return <FieldNotes />;
+  return <Home />;
 }

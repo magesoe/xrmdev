@@ -585,6 +585,32 @@ p + p {
   mask-composite: intersect;
   mix-blend-mode:screen;
 }
+#field-notes {
+  min-height: 100svh;
+  overflow: clip;
+  background: radial-gradient(ellipse at top left, #102c33, transparent 65%);
+}
+.notes-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 14px 32px;
+  margin: 0 var(--indent);
+  padding: clamp(126px, 18svh, 190px) 0 clamp(30px, 5svh, 64px);
+  border-bottom: 1px solid #c2efeb40;
+}
+.notes-heading h1 {
+  font-size: clamp(52px, 6vw, 108px);
+}
+.notes-heading p {
+  font-size: 15px;
+}
+#field-notes .feature {
+  padding-top: clamp(56px, 9svh, 124px);
+}
+.feature p {
+  max-width: 28em;
+}
 .feature p,
 footer h2 + p,
 .essay section :is(h1, h2) + p {
@@ -604,7 +630,6 @@ footer h2 + p {
   position: fixed;
   background: linear-gradient(var(--bg) 45%, transparent);
 }
-.essay header,
 .essay .bottom {
   height: clamp(55px, 10svh, 92px);
 }
@@ -617,31 +642,25 @@ footer h2 + p {
 #note-intro h1 + p {
   margin-top: min(3.5svh, 26px);
 }
-.essay header {
-  gap: 28px;
-}
-.essay .brand {
-  margin-right: auto;
-}
 .essay .bottom {
   background: linear-gradient(transparent, var(--bg) 32%);
 }
-.essay nav {
+.essay .bottom nav {
   font-size: 12px;
   gap: 5px;
 }
-.essay nav a {
+.essay .bottom nav a {
   padding: 18px 0;
   width: 2vw;
 }
-.essay nav a:before {
+.essay .bottom nav a:before {
   content: '';
   height: 2px;
   width: 100%;
   background: #fff5;
 }
-.essay nav a[aria-current]:before,
-.essay nav a:hover:before {
+.essay .bottom nav a[aria-current]:before,
+.essay .bottom nav a:hover:before {
   background: var(--mint);
 }
 .backdrop {
@@ -657,7 +676,7 @@ footer h2 + p {
   }
 }
 .essay section {
-  padding: clamp(68px, 13svh, 120px) var(--indent);
+  padding: clamp(98px, 14svh, 144px) var(--indent);
   min-height: 100svh;
   display: flex;
   align-items: center;
@@ -767,7 +786,7 @@ dialog a {
   }
   #note-intro {
     align-items: flex-start;
-    padding-top: 17svh;
+    padding-top: max(98px, 17svh);
   }
   .essay h1 {
     font-size: min(13vw, 10svh, 104px);
@@ -836,17 +855,13 @@ dialog a {
     margin-bottom: 40px;
   }
 
-  .essay header {
-    gap: 15px;
-    font-size: 13px;
+  .essay .bottom nav {
+    display: none;
   }
   .essay section > div {
     width: 100%;
   }
 
-  .essay nav a {
-    width: 3vw;
-  }
   .backdrop > img {
     opacity: 0.22;
   }
@@ -938,7 +953,7 @@ dialog a {
 
 @media (max-height: 480px) {
   #note-intro {
-    padding-block: 58px;
+    padding-bottom: 58px;
   }
   #note-intro > div {
     width: 100%;
@@ -949,9 +964,6 @@ dialog a {
   }
   #note-intro .label {
     font-size: 9px;
-  }
-  .essay .brand {
-    font-size: 20px;
   }
   .essay .scroll span {
     width: 32px;
