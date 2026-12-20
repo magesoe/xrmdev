@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import {
   ArrowDown,
+  ArrowUp,
   ArrowRight,
   ArrowUpRight,
   BookOpen,
@@ -235,6 +236,10 @@ function Home() {
           <a className="primary" href="mailto:mgs@contextand.com">
             mgs@contextand.com <ArrowUpRight size={18} />
           </a>
+        </div>
+        <div className="signoff">
+          <Brand />
+          <a className="scroll" href="#home">Back to top <span><ArrowUp size={19} /></span></a>
         </div>
       </footer>
     </main>
