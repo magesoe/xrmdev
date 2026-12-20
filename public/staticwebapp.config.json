@@ -1,6 +1,0 @@
-{
-  "routes": [
-    { "route": "/field-notes", "rewrite": "/index.html" },
-    { "route": "/field-notes/*", "rewrite": "/index.html" }
-  ]
-}
