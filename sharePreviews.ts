@@ -36,9 +36,8 @@ function render(html: string, page: typeof pages.home) {
 // HTML so every route loads the same hashed JS and CSS as the homepage.
 export function sharePreviews(): Plugin {
   const subpages = Object.values(pages).filter(page => page !== pages.home);
-  const routes = subpages.flatMap(({ path }) =>
-    [path, `${path}/`].map(route => ({ route, rewrite: `${path}/index.html` })),
-  );
+  // Azure treats routes with and without a trailing slash as duplicates.
+  const routes = subpages.map(({ path }) => ({ route: path, rewrite: `${path}/index.html` }));
   return {
     name: 'share-previews',
     transformIndexHtml(html, ctx) {
@@ -48,7 +47,7 @@ export function sharePreviews(): Plugin {
     configurePreviewServer(server) {
       server.middlewares.use((req, _res, next) => {
         if (!('url' in req) || typeof req.url !== 'string') return next();
-        const path = req.url.split('?')[0];
+        const path = req.url.split('?')[0].replace(/\/$/, '');
         const match = routes.find(({ route }) => route === path);
         if (match) req.url = match.rewrite;
         next();
