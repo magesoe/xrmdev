@@ -13,9 +13,10 @@ import {
 import { Wave } from './components/Atmosphere';
 import { Current } from './components/Current';
 import { chapters } from './essay';
+import { pageFor, pages } from './pages';
 
-const notesPath = '/field-notes';
-const essayPath = '/field-notes/the-signal-in-the-noise';
+const notesPath = pages.notes.path;
+const essayPath = pages.essay.path;
 
 const sessions = [
   {
@@ -472,28 +473,14 @@ function Essay() {
   );
 }
 
-function currentPage(): keyof typeof titles {
-  const path = location.pathname.replace(/\/$/, '');
-  if (path === essayPath) return 'essay';
-  if (path === notesPath) return 'notes';
-  return 'home';
-}
-
-const titles = {
-  home: 'Software factories for the Power Platform · xrm.dev',
-  notes: 'Field notes · xrm.dev',
-  essay: 'The Signal in the Noise · Field notes · xrm.dev',
-};
-
 export default function App() {
-  const page = currentPage();
+  const page = pageFor(location.pathname);
   useLayoutEffect(() => {
-    document.title = titles[page];
     if (location.hash) {
       document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
     }
   }, [page]);
-  if (page === 'essay') return <Essay />;
-  if (page === 'notes') return <FieldNotes />;
+  if (page === pages.essay) return <Essay />;
+  if (page === pages.notes) return <FieldNotes />;
   return <Home />;
 }
