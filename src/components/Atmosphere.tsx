@@ -58,7 +58,7 @@ export function Wave() {
   }, []);
   return (
     <div className="wave" aria-hidden="true">
-      <img src="./wave.webp" alt="" />
+      <img src="/wave.webp" alt="" />
       <canvas ref={canvas} width="1800" height="1060" />
     </div>
   );
