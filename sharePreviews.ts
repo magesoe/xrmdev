@@ -1,19 +1,47 @@
 import type { Plugin } from 'vite';
-import { pageFor, pages } from './src/pages';
+import { feedPath, pageFor, pages } from './src/pages';
+
+const origin = 'https://xrm.dev';
 
 function escape(value: string) {
-  return value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+  return value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+}
+
+function renderFeed() {
+  const items = Object.values(pages)
+    .filter(page => page.type === 'article' && page.path.startsWith(`${pages.notes.path}/`))
+    .map(page => {
+      const url = escape(origin + page.path);
+      return `    <item>
+      <title>${escape(page.title)}</title>
+      <link>${url}</link>
+      <guid isPermaLink="true">${url}</guid>
+      <description>${escape(page.description)}</description>
+    </item>`;
+    });
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Field notes · xrm.dev</title>
+    <link>${origin}${pages.notes.path}</link>
+    <atom:link href="${origin}${feedPath}" rel="self" type="application/rss+xml" />
+    <description>${escape(pages.notes.description)}</description>
+    <language>en</language>
+${items.join('\n')}
+  </channel>
+</rss>`;
 }
 
 function render(html: string, page: typeof pages.home) {
-  const url = `https://xrm.dev${page.path}`;
-  const image = `https://xrm.dev/share/${page.image}.jpg`;
+  const url = origin + page.path;
+  const image = `${origin}/share/${page.image}.jpg`;
   const title = escape(page.title);
   const description = escape(page.description);
   const section = page.type === 'article' ? ' · Field notes' : '';
   const alt = `${title} — luminous waves on a dark background, xrm.dev`;
   return html.replace('<!-- page metadata -->', () => `<title>${title}${section} · xrm.dev</title>
     <meta name="description" content="${description}" />
+    <link rel="alternate" type="application/rss+xml" title="Field notes · xrm.dev" href="${feedPath}" />
     <link rel="canonical" href="${url}" />
     <meta property="og:site_name" content="xrm.dev" />
     <meta property="og:type" content="${page.type}" />
@@ -40,6 +68,12 @@ export function sharePreviews(): Plugin {
   const routes = subpages.map(({ path }) => ({ route: path, rewrite: `${path}/index.html` }));
   return {
     name: 'share-previews',
+    configureServer(server) {
+      server.middlewares.use(feedPath, (_, res) => {
+        res.setHeader('Content-Type', 'application/rss+xml; charset=utf-8');
+        res.end(renderFeed());
+      });
+    },
     transformIndexHtml(html, ctx) {
       if (ctx.server) return render(html, pageFor(ctx.originalUrl?.split('?')[0] ?? ctx.path));
     },
@@ -60,6 +94,7 @@ export function sharePreviews(): Plugin {
         if (index?.type !== 'asset' || typeof index.source !== 'string' || !index.source.includes('<!-- page metadata -->')) {
           this.error('Missing index.html preview template');
         }
+        this.emitFile({ type: 'asset', fileName: feedPath.slice(1), source: renderFeed() });
         const template = index.source;
         index.source = render(template, pages.home);
         for (const page of subpages) {

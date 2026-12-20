@@ -33,6 +33,8 @@ export const pages = {
   },
 };
 
+export const feedPath = `${pages.notes.path}/rss.xml`;
+
 export function pageFor(pathname: string) {
   const path = pathname.replace(/\/$/, '');
   return Object.values(pages).find(page => page.path === path) ?? pages.home;

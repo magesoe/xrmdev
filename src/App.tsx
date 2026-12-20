@@ -5,6 +5,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
+  Rss,
   Menu,
   Check,
   Clock,
@@ -14,7 +15,7 @@ import { Wave } from './components/Atmosphere';
 import { Current } from './components/Current';
 import { DataverseNote } from './components/DataverseNote';
 import { chapters } from './essay';
-import { pageFor, pages } from './pages';
+import { feedPath, pageFor, pages } from './pages';
 
 const notesPath = pages.notes.path;
 const essayPath = pages.essay.path;
@@ -350,6 +351,7 @@ function FieldNotes() {
       <div className="notes-heading">
         <h1>Field <em>notes</em></h1>
         <p>By Magnus Gether Sørensen</p>
+        <a href={feedPath} type="application/rss+xml"><Rss size={16} aria-hidden="true" /> RSS feed</a>
       </div>
       <article className="feature block">
         <img src="/5.webp" alt="" />
