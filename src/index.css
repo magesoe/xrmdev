@@ -92,8 +92,6 @@ svg {
 .wave,
 .wave img,
 canvas,
-.backdrop,
-.backdrop > img,
 .feature img {
   position: absolute;
   inset: 0;
@@ -266,10 +264,14 @@ p + p {
 }
 /* The washes extend into the adjacent section, without clipping at its edge. */
 #home {
+  position: relative;
+  isolation: isolate;
   overflow:clip;
   background:
-    radial-gradient(ellipse 68% 17% at 0% 34%,#12333b,transparent),
-    radial-gradient(ellipse 80% 22% at 95% 58%,#102933,transparent),
+    radial-gradient(ellipse 48% 14% at 3% 21%, #103136, transparent),
+    radial-gradient(ellipse 52% 14% at 96% 35%, #10313c, transparent),
+    radial-gradient(ellipse 52% 12% at 5% 56%, #0c2e34, transparent),
+    radial-gradient(ellipse 80% 22% at 95% 72%,#102933,transparent),
     radial-gradient(ellipse 80% 13% at 12% 100%,#102c33,transparent);
 }
 .hero .wave {
@@ -625,15 +627,14 @@ footer h2 + p {
   font-size: 14px;
 }
 .essay header,
-.essay .bottom,
-.backdrop {
+.essay .bottom {
   position: fixed;
-  background: linear-gradient(var(--bg) 45%, transparent);
+  background: linear-gradient(#050f13f5, #050f13cc 50%, transparent);
 }
 .essay .bottom {
   height: clamp(55px, 10svh, 92px);
 }
-#note-intro > div {
+#note-intro > div:not(.wave) {
   width: min(62vw, 850px);
 }
 #note-intro .label {
@@ -643,7 +644,7 @@ footer h2 + p {
   margin-top: min(3.5svh, 26px);
 }
 .essay .bottom {
-  background: linear-gradient(transparent, var(--bg) 32%);
+  background: linear-gradient(transparent, #050f13d9 48%, #050f13f5);
 }
 .essay .bottom nav {
   font-size: 12px;
@@ -663,25 +664,36 @@ footer h2 + p {
 .essay .bottom nav a:hover:before {
   background: var(--mint);
 }
-.backdrop {
-  overflow: hidden;
+.essay {
+  overflow: clip;
+  background:
+    radial-gradient(ellipse 55% 24% at 88% 20%, #103239, transparent),
+    radial-gradient(ellipse 65% 22% at 70% 53%, #0d2836, transparent),
+    radial-gradient(ellipse 62% 21% at 96% 82%, #0e3035, transparent),
+    radial-gradient(ellipse 75% 10% at 18% 100%, #103039, transparent);
 }
-.backdrop > img {
-  mask-image: linear-gradient(90deg, transparent 36%, black 80%);
-  animation: appear 1s ease-out;
+#note-intro .wave {
+  mask-image: linear-gradient(transparent, black 22%, black 78%, transparent);
 }
-@keyframes appear {
-  from {
-    opacity: 0;
-  }
+.essay-art {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  width: 95%;
+  height: 118%;
+  top: -9%;
+  right: -8%;
+  mix-blend-mode: screen;
+  mask-image: radial-gradient(ellipse 47% 46% at 83% 50%, black 8%, transparent);
 }
 .essay section {
+  position: relative;
   padding: clamp(98px, 14svh, 144px) var(--indent);
   min-height: 100svh;
   display: flex;
   align-items: center;
 }
-.essay section > div {
+.essay section > div:not(.wave) {
   width: min(48vw, 710px);
 }
 .essay h1 {
@@ -755,10 +767,10 @@ dialog a {
   h2 {
     font-size: 8vw;
   }
-  .essay section > div {
+  .essay section > div:not(.wave) {
     width: 75vw;
   }
-  .backdrop > img {
+  .essay-art {
     opacity: 0.4;
   }
 }
@@ -781,7 +793,7 @@ dialog a {
     left: -35%;
     mask-image: linear-gradient(transparent, #000 30%);
   }
-  #note-intro > div {
+  #note-intro > div:not(.wave) {
     width: 100%;
   }
   #note-intro {
@@ -858,12 +870,17 @@ dialog a {
   .essay .bottom nav {
     display: none;
   }
-  .essay section > div {
+  .essay section > div:not(.wave) {
     width: 100%;
   }
 
-  .backdrop > img {
-    opacity: 0.22;
+  .essay-art {
+    width: 130%;
+    height: 340px;
+    top: -170px;
+    right: -8%;
+    opacity: .62;
+    mask-image: radial-gradient(ellipse 60% 45% at 62% 50%, black, transparent);
   }
 }
 @media (max-width: 370px) {
@@ -955,7 +972,7 @@ dialog a {
   #note-intro {
     padding-bottom: 58px;
   }
-  #note-intro > div {
+  #note-intro > div:not(.wave) {
     width: 100%;
   }
   #note-intro p {
@@ -981,4 +998,53 @@ dialog a {
   .feature.block{padding-bottom:135px}
   .feature img {top:auto;bottom:-45px;left:-28%;width:138%;height:310px;opacity:.84;mask-image:linear-gradient(100deg,transparent 18%,#000 90%),linear-gradient(transparent,#000 47%,#000 65%,transparent);}
   .signoff{margin-top:80px}
+}
+
+.factory-practice,
+.factory-outlook {
+  padding-block: clamp(52px, 5vw, 96px);
+}
+.factory-practice section {
+  border-top: 1px solid #c4ffff33;
+  padding-top: clamp(28px, 3vw, 60px);
+}
+.factory-practice h2 {
+  font-size: clamp(38px, 4.4vw, 78px);
+  margin-bottom: 28px;
+}
+.factory-practice em {
+  display: block;
+}
+.factory-design h2 {
+  max-width: 7em;
+}
+.factory-design p {
+  max-width: 32em;
+}
+.factory-outlook a {
+  margin-block: 24px;
+  color: var(--mint);
+}
+.factory-outlook a:hover {
+  text-decoration: underline;
+}
+.current {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+.current canvas {
+  display: block;
+  height: 960px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .current canvas {
+    animation: drift 16s ease-in-out infinite alternate;
+  }
+  @keyframes drift {
+    from { transform: translateY(-7px); opacity: .8; }
+    to { transform: translateY(7px); opacity: 1; }
+  }
 }

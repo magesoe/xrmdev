@@ -11,6 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { Wave } from './components/Atmosphere';
+import { Current } from './components/Current';
 import { chapters } from './essay';
 
 const sessions = [
@@ -33,7 +34,7 @@ const sessions = [
     art: 2,
     text: 'I’ll show you how I work with coding agents. I’m particularly interested in the bit where somebody says, “That wouldn’t work here.”',
     outcomes: [
-      'Live Dataverse examples. We look at my code, not yours.',
+      'Live Dataverse examples from a project I can share.',
       'We compare how we build, test and review changes.',
       'Bring your questions. We’ll talk through what gets in your way.',
     ],
@@ -97,9 +98,127 @@ function Header({ inNotes = false }) {
   );
 }
 
+function Factory() {
+  return (
+    <>
+      <section className="split block" id="factory">
+        <div>
+          <div className="label">The factory</div>
+          <h2>
+            Take away the agents. <em>I’d keep the factory.</em>
+          </h2>
+        </div>
+        <div>
+          <p>
+            I’ve spent years building tools to make developing for the Power
+            Platform feel like ordinary .NET development. I did it because
+            that’s how I like to work.
+          </p>
+          <p>As it turns out, coding agents rather like it too.</p>
+          <p>
+            My factory is everything I’ve built around the job of making
+            software. Some tools do work we used to do by hand, like creating
+            tables, forms and views. Others let us run the whole application
+            locally and check every change before it reaches a customer.
+          </p>
+          <p>
+            If an agent struggles with a task, I’m usually more interested in
+            what I can improve in the factory than in finding a cleverer agent.
+          </p>
+        </div>
+      </section>
+      <div className="factory-practice split block">
+        <section>
+          <div className="label">Quality & access</div>
+          <h2>Instructions are <em>suggestions.</em></h2>
+          <p>
+            I could delete every instruction I’ve written for my agents tomorrow.
+            I’d rather not. Paying an agent to rediscover how the project works
+            every morning gets expensive.
+          </p>
+          <p>
+            But if a piece of code breaks an architectural rule, I want the
+            build to fail. We’ve written our own checks for Dataverse so the
+            same rules apply to me, my colleagues and the cheapest model I can
+            find.
+          </p>
+          <p>
+            And if an agent shouldn’t have access to a customer’s environment,
+            I don’t ask it to stay out. I don’t give it access.
+          </p>
+        </section>
+        <section>
+          <div className="label">Local development</div>
+          <h2>Dataverse on <em>my laptop.</em></h2>
+          <p>
+            I can open a model-driven app in my browser, save a record and
+            check what happens all the way through to an Azure integration.
+            So can my agent.
+          </p>
+          <p>
+            We built a local renderer for the app and a working simulation of
+            Dataverse behind it. That lets us test the whole flow without
+            connecting to a Dataverse environment.
+          </p>
+          <p>
+            Everyone on the team can run their own copy. We still have to talk
+            to each other when we change the same thing. We don’t have to take
+            turns testing it.
+          </p>
+        </section>
+      </div>
+      <section className="feature block factory-design">
+        <img src="./3.webp" loading="lazy" alt="" />
+        <div className="label">The working day</div>
+        <h2>More time to <em>change my mind.</em></h2>
+        <p>
+          I used to put a fairly strict limit on how long I’d spend thinking
+          about a data model. We did, after all, have to build the thing as well.
+        </p>
+        <p>
+          Now I can try an idea and often have something to look at in minutes.
+          I usually have four or five small changes in progress. That seems to
+          be about the size of my own context window.
+        </p>
+        <p>
+          Every check can pass and we can still have built entirely the wrong
+          thing. That’s why I like to show a change to the people who’ll use it
+          while it’s still cheap to change my mind.
+        </p>
+      </section>
+      <section className="split block factory-outlook">
+        <div>
+          <div className="label">Where I stand</div>
+          <h2>A solved <em>problem.</em></h2>
+        </div>
+        <div>
+          <p>
+            Can a team use coding agents to build Power Platform software
+            they’ll still be happy to maintain six months from now? As far as
+            I’m concerned, we’ve solved that one.
+          </p>
+          <p>
+            I still spend a good part of my week improving the factory. If
+            you’d like to work it out for yourself, you can follow the tools
+            we build at Context&.
+          </p>
+          <a href="https://github.com/context-and-oss">
+            Explore our open-source tools <ArrowUpRight size={17} />
+          </a>
+          <p>
+            If you’d like a head start, tell me what slows your team down. I’ll tell you
+            what I’d change first and why.
+          </p>
+        </div>
+      </section>
+    </>
+  );
+}
+
 function Home() {
   return (
     <main id="home">
+      <Current />
       <section className="hero">
         <Wave />
         <Header />
@@ -111,9 +230,9 @@ function Home() {
             <em>for the Power Platform</em>
           </h1>
           <p>
-            I help teams build software for Dataverse and Dynamics 365 with
-            coding agents. The sort of software they’ll still be happy to
-            maintain six months from now.
+            I’m Magnus Gether Sørensen. I help teams use coding agents to build
+            software for Dataverse and Dynamics 365. My favourite part? We can
+            afford to spend more time designing it.
           </p>
           <div className="actions">
             <a className="primary" href="#sessions">
@@ -134,38 +253,7 @@ function Home() {
           </a>
         </div>
       </section>
-      <section className="split block" id="factory">
-        <div>
-          <div className="label">The factory</div>
-          <h2>
-            “It’s only
-            <br />
-            <em>one field.”</em>
-          </h2>
-        </div>
-        <div>
-          <p>
-            It is. And I’m quite happy to let a coding agent add it to the
-            account form in Dynamics 365. I’m a little more interested in what
-            happens next.
-          </p>
-          <p>
-            Who regenerates the types from Dataverse? Who checks the plug-in
-            that runs when you save the account? And how do we know the field
-            made it into the solution we’re about to ship?
-          </p>
-          <p>
-            If I can give you a perfectly good answer to all three questions, it
-            seems a bit silly to have you ask them every time.
-          </p>
-          <p>
-            So we give the agent a command to regenerate the types. We run the
-            tests and check the solution on every change. You get to review what
-            changed and decide whether it makes sense.
-          </p>
-          <p>That’s what I mean by a software factory.</p>
-        </div>
-      </section>
+      <Factory />
       <section id="sessions" className="block">
         <div className="label">Sessions & workshops</div>
         <h2>
@@ -209,9 +297,9 @@ function Home() {
         <img src="./4.webp" loading="lazy" alt="" />
         <h2>Field <em>notes</em></h2>
         <p>
-          This is where I blog about working with coding agents on the Power
-          Platform. I write down what worked, what went wrong and the bits of
-          my own advice I’ve had to take back.
+          The front page is what I think today. When an experiment changes
+          how I work, or I have to take back a piece of advice I’ve been giving
+          people for years, I write about it here.
         </p>
         <a href="#field-notes" className="outline">
           Read field notes <ArrowRight size={17} />
@@ -311,17 +399,12 @@ function Essay() {
         ))}
         <a href="#field-notes">Back to field notes</a>
       </dialog>
-      <div className="backdrop">
-        {!current ? (
-          <Wave />
-        ) : (
-          !end && <img key={current} src={`./${current}.webp`} alt="" />
-        )}
-      </div>
+      <Current essay />
       {chapters.map(({ id, title, em, label, paragraphs }, i) => {
         const Title = i === 0 ? 'h1' : 'h2';
         return (
           <section key={id} id={id}>
+            {i === 0 ? <Wave /> : <img className="essay-art" src={`./${i}.webp`} alt="" />}
             <div>
               <div className="label">{label}</div>
               <Title>
