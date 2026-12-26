@@ -604,6 +604,15 @@ p + p {
 .notes-heading h1 {
   font-size: clamp(52px, 6vw, 108px);
 }
+.notes-heading a {
+  margin-left: auto;
+  color: var(--mint);
+  font-size: 14px;
+}
+.notes-heading a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .notes-heading p {
   font-size: 15px;
 }
