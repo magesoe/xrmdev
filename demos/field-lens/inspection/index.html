@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf8f3">
+<title>Field Lens</title>
+<!--STYLE-->
+</head>
+<body>
+<main data-release="V1">
+  <div class="heading">
+    <h1>South wall</h1>
+    <p>Warehouse 04 · Photograph the crack below the stairwell window.</p>
+  </div>
+  <div class="frame">
+    <button type="button" id="zoom" aria-label="Enlarge site map">
+      <span id="preview"></span>
+      <span class="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span>
+      <span id="caption" hidden></span>
+    </button>
+    <div id="address">
+      <strong>Havnekaj 18, Copenhagen</strong>
+      <span>4th floor <i></i> Face south (180°)</span>
+    </div>
+    <button type="button" id="swap" hidden>Show map</button>
+  </div>
+  <div class="position">
+    <span class="label">Your position</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3"/></svg>
+    <span id="location" aria-live="polite">Locating…</span>
+  </div>
+  <footer>
+    <div id="error" role="alert"></div>
+    <button type="button" id="capture">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5H7L9 3.5h6l2 3h3.5a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>
+      <span id="action">Take photo</span>
+    </button>
+    <aside><span>V1</span><span id="network"></span><span id="cache" aria-live="polite">Checking offline access…</span></aside>
+  </footer>
+  <input type="file" accept="image/*" capture="environment" hidden aria-label="Select photograph">
+</main>
+<dialog aria-label="Enlarged view">
+  <div id="detail"></div>
+  <button type="button" aria-label="Close enlarged view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+</dialog>
+<!--SCRIPT-->
+</body>
+</html>

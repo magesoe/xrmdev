@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <defs>
+    <pattern id="city" width="136" height="108" patternUnits="userSpaceOnUse" x="-8" y="-6">
+      <rect width="136" height="108" fill="#fffef9"/>
+      <rect x="6" y="6" width="124" height="96" rx="6" fill="#eeede6"/>
+      <path fill="#deddd6" fill-rule="evenodd" d="M12 12h73v84H12zM29 31v46h37V31zM89 12h35v38H89zm0 42h35v42H89z"/>
+      <path fill="#c9dfbf" d="M34 36h27v26H34z"/>
+    </pattern>
+    <linearGradient id="view" x2="0" y2="1"><stop stop-color="#ff6532" stop-opacity=".65"/><stop offset="1" stop-color="#ff6532" stop-opacity="0"/></linearGradient>
+    <g id="trees" fill="#a3cfa2"><circle r="5"/><circle cx="17" r="4"/><circle cx="34" r="5"/><circle cx="51" r="4"/><circle cx="68" r="5"/></g>
+  </defs>
+  <g transform="rotate(-24 200 200)" font-family="Arial,sans-serif" font-size="13" fill="#647077">
+    <rect x="-200" y="-150" width="800" height="800" fill="url(#city)"/>
+    <path fill="#a8d9ec" d="M293-150H600v800H293Z"/>
+    <path fill="#fefdf8" d="M252-150h41v800h-41z"/>
+    <path fill="#e9e7dc" d="M273-150h20v800h-20z"/>
+    <path fill="#fefdf8" d="M-200 88h465v21h-465zM-200 203h465v15h-465zM117-150h20v800h-20z"/>
+    <rect x="137" y="109" width="115" height="94" rx="5" fill="#f8edda"/>
+    <path fill="#ffc2a7" stroke="#ec895f" stroke-width="2" d="M145 117h99v78h-99z"/>
+    <path d="M145 195h99" stroke="#f55c2a" stroke-width="5"/>
+    <rect x="-1" y="110" width="117" height="91" rx="5" fill="#baddb3"/>
+    <path fill="none" stroke="#f9f9ee" stroke-width="4" d="M0 140h82l34 30M77 110v91M0 193l77-53"/>
+    <use href="#trees" x="4" y="120"/><use href="#trees" x="285" y="100" transform="rotate(90 285 100)"/>
+    <use href="#trees" x="285" y="211" transform="rotate(90 285 211)"/>
+    <use href="#trees" x="285" y="322" transform="rotate(90 285 322)"/>
+    <path fill="#efe8d9" d="M291 30h84v10h-84zm0 265h62v12h-62zm0 34h93v10h-93z"/>
+    <g fill="#fffef9"><rect x="306" y="46" width="10" height="28" rx="5"/><rect x="324" y="46" width="9" height="24" rx="5"/><rect x="339" y="45" width="11" height="32" rx="5"/><rect x="306" y="311" width="23" height="9" rx="4"/></g>
+    <text x="30" y="103">Toldbodgade</text><text x="42" y="215" font-size="11">Pakhusvej</text>
+    <text transform="translate(267 271) rotate(-90)" letter-spacing="1">Havnekaj</text>
+    <text transform="translate(132 370) rotate(-90)" letter-spacing="1">Lagergade</text>
+    <text transform="translate(350 254) rotate(-90)" fill="#397d99" letter-spacing="3" font-size="12">INDERHAVN</text>
+  </g>
+  <path d="M200 198l-60 110h120z" fill="url(#view)"/>
+  <circle cx="200" cy="198" r="31" fill="#ff6833" fill-opacity=".2" stroke="#ff6833"/>
+  <ellipse cx="200" cy="198" rx="12" ry="5" fill="#7c392d" opacity=".4"/>
+  <path d="M200 198C193 190 172 167 172 151a28 28 0 1 1 56 0c0 16-21 39-28 47Z" fill="#ff592b" stroke="#fff" stroke-width="4"/>
+  <circle cx="200" cy="151" r="10" fill="white"/>
+  <path d="M200 254l-12-30 12 6 12-6z" fill="#102737" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+</svg>
