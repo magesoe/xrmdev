@@ -12,6 +12,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      deploy_baltic: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_BALTIC != '' }}
+      deploy_issvoemning: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_ISSVOEMNING != '' }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -27,5 +30,23 @@ jobs:
           azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_BLACK_OCEAN_0F60D9A03 }}
           action: upload
           app_location: dist
+          skip_app_build: true
+          output_location: ''
+      - name: Deploy to baltic.xrm.dev
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && env.deploy_baltic == 'true'
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_BALTIC }}
+          action: upload
+          app_location: dist-sites/baltic
+          skip_app_build: true
+          output_location: ''
+      - name: Deploy to issvoemning.xrm.dev
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && env.deploy_issvoemning == 'true'
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_ISSVOEMNING }}
+          action: upload
+          app_location: dist-sites/issvoemning
           skip_app_build: true
           output_location: ''
