@@ -39,6 +39,12 @@ function render(html: string, page: typeof pages.home) {
   const description = escape(page.description);
   const section = page.type === 'article' ? ' · Field notes' : '';
   const alt = `${title} — luminous waves on a dark background, xrm.dev`;
+  if (page === pages.dataverse) {
+    // Match the cover picture so the browser starts one download before React runs.
+    html = html.replace('</head>', `  <link rel="preload" as="image" href="/cover-960.webp" media="(max-width: 760px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/cover-1600.webp" media="not all and (max-width: 760px)" fetchpriority="high" />
+  </head>`);
+  }
   return html.replace('<!-- page metadata -->', () => `<title>${title}${section} · xrm.dev</title>
     <meta name="description" content="${description}" />
     <link rel="alternate" type="application/rss+xml" title="Field notes · xrm.dev" href="${feedPath}" />

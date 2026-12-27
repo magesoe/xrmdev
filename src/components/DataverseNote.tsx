@@ -37,7 +37,10 @@ export function DataverseNote() {
   return (
     <article className="dataverse-note">
       <div className="note-cover feature">
-        <img src="/5.webp" alt="" />
+        <picture>
+          <source media="(max-width: 760px)" srcSet="/cover-960.webp" />
+          <img src="/cover-1600.webp" alt="" />
+        </picture>
         <a className="label" href={pages.notes.path}>Field notes</a>
         <h1>Dataverse MCP<br /><em>and the missing layer</em></h1>
         <p>By Magnus Gether Sørensen</p>
