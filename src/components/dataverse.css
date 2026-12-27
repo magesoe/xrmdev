@@ -1,4 +1,5 @@
 .dataverse-note {
+  --note-art: url(/cover-1600.webp);
   overflow: clip;
   background: radial-gradient(ellipse 90% 720px at top left, #102c33, transparent);
 }
@@ -104,12 +105,15 @@
   width: 100%;
   height: 142px;
   transform: translateY(-50%);
-  background: url(/5.webp) center / 100% 100%;
+  background: var(--note-art) center / 100% 100%;
   mask-image: radial-gradient(ellipse 50% 50%, black 60%, transparent);
   filter: contrast(1.2) brightness(1.25);
   mix-blend-mode: screen;
 }
 @media (max-width: 760px) {
+  .dataverse-note {
+    --note-art: url(/cover-960.webp);
+  }
   .note-cover.feature img {
     width: 125%;
     left: 12%;
