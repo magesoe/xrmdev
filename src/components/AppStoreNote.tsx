@@ -1,6 +1,7 @@
 import { ArrowLeft } from 'lucide-react';
 import inspectionHtml from '../../demos/field-lens/inspection/index.html?raw';
 import { pages } from '../pages';
+import { NoteCode } from './NoteCode';
 import './dataverse.css';
 
 export function AppStoreNote() {
@@ -24,13 +25,13 @@ export function AppStoreNote() {
         </figure>
         <p>It’s the second screen I’m particularly fond of. You’ve just taken a photograph and you’re trying to work out whether that’s a hairline crack or whether the photograph is out of focus. Tap it to have a closer look. If you need another go, <strong>Retake</strong> is exactly where your thumb was when you took the first one.</p>
         <p>I can be quite fussy about details like that when it costs me so little to have the agent try a few different layouts. And for all the attention I’ve given the camera button, this is the extent of the camera integration in the HTML:</p>
-        <pre className="lens-code"><code>{`<input type="file" accept="image/*"
+        <NoteCode language="html">{`<input type="file" accept="image/*"
        capture="environment" hidden
-       aria-label="Select photograph">`}</code></pre>
+       aria-label="Select photograph">`}</NoteCode>
         <p>The button opens that input. The phone takes care of the photography, with a hint from me that I’d prefer the camera facing the wall. With your permission, the browser gives me your coordinates as well.</p>
         <details className="lens-source">
           <summary>See the full <code>index.html</code> the agent wrote</summary>
-          <pre className="lens-code"><code>{inspectionHtml}</code></pre>
+          <NoteCode language="html">{inspectionHtml}</NoteCode>
         </details>
         <p>That left me with the one requirement I couldn’t see in either screenshot. How do I get the app onto your phone in the first place, and who’s going to serve you the page when you’re in the lift?</p>
 
@@ -50,7 +51,7 @@ export function AppStoreNote() {
         <p>While you’re still at the office, you open the link to <code>inspection.html</code> and sign in to Dataverse. I’ve made the page installable as a progressive web app by giving it a web app manifest. That’s where I tell the browser what to call the app, which icon to use and what to open when you tap it. The start address is simply <code>location.href</code>, the very link you’ve just opened.</p>
         <details className="lens-source">
           <summary>How <code>main.ts</code> adds the manifest, with icon generation omitted</summary>
-          <pre className="lens-code"><code>{`const settings = {
+          <NoteCode language="typescript">{`const settings = {
   name: 'Field Lens',
   start_url: location.href,
   scope: new URL('.', location.href).href,
@@ -61,13 +62,13 @@ const link = document.createElement('link');
 link.rel = 'manifest';
 link.href = 'data:application/manifest+json,'
   + encodeURIComponent(JSON.stringify(settings));
-document.head.append(link);`}</code></pre>
+document.head.append(link);`}</NoteCode>
         </details>
         <p>You install Field Lens from the browser and open it from your home screen. The icon saves you having to find my email again. What saves you a wasted trip in the lift is this bit of TypeScript that runs when the page opens:</p>
-        <pre className="lens-code"><code>{`await navigator.serviceWorker.register(
+        <NoteCode language="typescript">{`await navigator.serviceWorker.register(
   './worker.js',
   { updateViaCache: 'none' }
-);`}</code></pre>
+);`}</NoteCode>
         <p>That registers the service worker. As it installs, it fetches the HTML from Dataverse, checks that it got the version it was expecting and saves it in the browser’s cache. Once Field Lens says <strong>Offline copy ready</strong>, you can close it and head out.</p>
         <p>Now you’re in the lift. You tap the icon and the browser asks for the very same address it did at the office. This time the service worker answers with the copy on your phone.</p>
         <figure className="lens-shot">
@@ -89,14 +90,14 @@ document.head.append(link);`}</code></pre>
         <p>Moving it to the middle gave me a change I could spot at a glance. I wanted to know whether I could get that change onto a phone that was offline when I deployed it, without sending a new link or asking anyone to reinstall the app.</p>
         <p>Once I’d seen Field Lens open offline from its Dataverse URL, I used a local installation in Chromium to try the update. I took it offline, switched the server over to version two and opened Field Lens again. The button was still on the right, exactly where it ought to have been.</p>
         <p>Both releases use the same two web resource addresses. Before I package the two files for the next solution import, I change the cache name in the worker as well as the contents of the page. That gives the browser a change to look for and the new worker somewhere to put the updated page without disturbing the old one. Here’s how version one knows to look when the connection returns:</p>
-        <pre className="lens-code"><code>{`const registration =
+        <NoteCode language="typescript">{`const registration =
   await navigator.serviceWorker.ready;
 
 window.addEventListener('online', () => {
   registration.update().catch(() => {
     cacheLabel.textContent = 'Using offline copy';
   });
-});`}</code></pre>
+});`}</NoteCode>
         <p>When I restored the connection, the browser found the new worker and it downloaded the page into its own cache. I could carry on using version one for as long as I kept it open. Once I’d closed the last window using it, the new worker took over.</p>
         <figure className="lens-shot lens-pair lens-controls">
           <img src="/field-lens/offline.webp" width="780" height="1688" loading="lazy" alt="Version one still has Take photo on the right." />

@@ -198,6 +198,10 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+.lens-code :is(.hljs-keyword, .hljs-name, .hljs-literal) { color: #ffac99; }
+.lens-code :is(.hljs-attr, .hljs-title, .hljs-built_in) { color: #91ceff; }
+.lens-code :is(.hljs-string, .hljs-number) { color: #ffe09b; }
+.lens-code :is(.hljs-comment, .hljs-meta) { color: #99b5bc; }
 .note-copy p code {
   color: var(--mint);
   font-size: .88em;
