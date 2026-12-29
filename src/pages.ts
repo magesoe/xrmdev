@@ -17,6 +17,13 @@ export const pages = {
     image: 'field-notes',
     type: 'website',
   },
+  appStore: {
+    path: '/field-notes/dataverse-is-my-app-store',
+    title: 'Dataverse is my app store',
+    description: 'I built a mobile inspection app with a coding agent and two Dataverse web resources. Could I get an update onto a phone that was offline when I deployed it?',
+    image: 'field-notes',
+    type: 'article',
+  },
   dataverse: {
     path: '/field-notes/dataverse-mcp-and-the-missing-layer',
     title: 'Dataverse MCP and the missing layer',

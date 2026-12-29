@@ -1,0 +1,50 @@
+* {box-sizing:border-box}
+:root {--ink:#102737;--paper:#faf8f3;--accent:#ff6036;--line:#dadad2;color:var(--ink);background:#d7dcd9;font:16px 'Helvetica Neue',Arial,sans-serif}
+body,h1,p {margin:0}
+main {max-width:510px;margin:auto;background:var(--paper);padding:calc(20px + env(safe-area-inset-top)) 24px calc(22px + env(safe-area-inset-bottom));height:100dvh;min-height:560px;display:flex;flex-direction:column;box-shadow:0 20px 60px #0924371a}
+#network,.position,aside,button,.expand {display:flex;align-items:center}
+svg {width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#network {gap:7px;font-size:12px;font-weight:600;color:#395a52}
+#network:before {content:'';background:#238468;width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 4px #23846815;margin-right:2px}
+#network.off {color:#78502b}
+#network.off:before {background:#ee9032;box-shadow:0 0 0 4px #ee903220}
+.heading {padding:clamp(4px,1vh,14px) 0 clamp(17px,2.9vh,29px)}
+aside,.position {font:12px 'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+h1 {font-size:clamp(42px,7vh,64px);letter-spacing:-.055em;line-height:1.04;margin:10px 0 8px}
+i {width:3px;height:3px;border-radius:50%;background:#889095}
+button {justify-content:center;color:inherit;cursor:pointer;padding:0;border:none;background:none;touch-action:manipulation}
+button:focus-visible {outline:3px solid #027aab;outline-offset:3px}
+.frame {position:relative;flex:1;min-height:150px}
+#zoom,#preview,#detail {position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+#zoom {border-radius:23px;isolation:isolate;cursor:zoom-in}
+#preview,#detail {background:#102737 url('./site-map.svg') center/cover no-repeat}
+#detail {background-size:contain}
+#preview:not(.map):has(img),#detail:has(img) {background-image:none}
+img {display:block;width:100%;height:100%;object-fit:contain}
+.expand,dialog button {position:absolute;right:14px;top:14px;border-radius:50%;width:42px;height:42px;background:#102737bb;backdrop-filter:blur(10px);color:white;justify-content:center}
+#caption {position:absolute;left:14px;top:18px;background:#102737d9;border:1px solid #ffffff35;border-radius:20px;color:white;padding:7px 12px;font:500 12px Arial,sans-serif}
+.position {justify-content:center;gap:9px;font-size:12px;padding:clamp(14px,2.6vh,26px) 0;color:#445863}
+#location {white-space:pre-wrap}
+.position svg {width:19px;height:19px}
+#capture {margin-left:auto;background:var(--accent);color:#161f24;box-shadow:0 4px 10px #c7521f18;border-radius:100px;width:min(58%,195px);min-height:56px;font:bold 17px Arial,sans-serif;letter-spacing:-.45px;gap:10px;transition:transform .15s}
+#capture:active {transform:scale(.96)}
+[data-release="V2"] #capture {margin:auto}
+aside {justify-content:center;gap:9px;margin-top:16px;letter-spacing:-.25px;color:#576770}
+aside span:first-child {font-weight:bold;margin-right:6px}
+dialog {border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--ink)}
+dialog button {top:calc(16px + env(safe-area-inset-top));border:1px solid #ffffff80}
+@media(max-height:700px){main{padding:14px 18px}.heading{padding:4px 0 15px}h1{margin:6px 0}.position{padding:12px 0}footer{padding-top:12px}aside{margin-top:10px}}
+@media(min-width:650px) and (min-height:760px){main{margin:3vh auto;border-radius:32px;height:94dvh;max-height:960px;padding:28px}}
+[hidden],.map img {display:none}
+p {color:#465a66;font-size:17px;line-height:1.4;letter-spacing:-.25px}
+#address {pointer-events:none;position:absolute;inset:auto 13px 13px;padding:17px;background:#fffefbf7;border-radius:16px;box-shadow:0 3px 16px #173b5026}
+#address strong {font-size:clamp(16px,4.8vw,19px);letter-spacing:-.5px}
+#address span {display:flex;align-items:center;gap:9px;margin-top:7px;color:#465a66;font-size:15px}
+#swap {position:absolute;right:14px;bottom:14px;background:var(--ink);color:white;font-size:14px;padding:13px 16px;border-radius:32px}
+#address:not([hidden]) + #swap {bottom:auto;top:14px;right:auto;left:14px}
+.label {font:14px Arial,sans-serif}
+.position {gap:6px}
+#network {margin-right:2px}
+@media(max-width:370px){.label{display:none}p{font-size:15px}#address{padding:12px}#address span{font-size:13px}aside,#network{font-size:11px}}
+@media(max-height:700px){#address{padding:11px 14px}#address span{margin-top:3px}#preview{background-position:center 55%}}
+#error:not(:empty) {text-align:center;margin-bottom:8px;color:#982e15}
