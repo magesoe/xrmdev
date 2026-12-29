@@ -21,7 +21,7 @@ export const pages = {
     path: '/field-notes/dataverse-is-my-app-store',
     title: 'Dataverse is my app store',
     description: 'I built a mobile inspection app with a coding agent and two Dataverse web resources. Could I get an update onto a phone that was offline when I deployed it?',
-    image: 'field-notes',
+    image: 'dataverse-is-my-app-store',
     type: 'article',
   },
   dataverse: {
