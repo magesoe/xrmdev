@@ -4,18 +4,20 @@ Only the WebResources portion of XrmBedrock is needed. The site map, address and
 
 ## Build from this folder (Linux)
 
-Use a fresh generated project, .NET 10, Node and Chromium. Tested with Node 26.13.1, Chrome for Testing 158 and XrmBedrock c6ca1a73f7cdc2c2c5642b7412e8d03a49c06216. `--allow-scripts no` skips the interactive post-setup; the CLI may report that the post-action was blocked after creating the project. No plugin or Azure setup is needed.
+Use Node.js 24 and Chromium. The [inspection page](../src/Dataverse/WebResources/src/html/inspection/)
+and [service worker](../src/Dataverse/WebResources/static/worker.js) are part of the
+checked-in XrmBedrock solution. No template install, .NET SDK or Dataverse connection
+is needed for this rehearsal.
 
 ```bash
-gh repo clone context-and-oss/XrmBedrock /tmp/bedrock
-git -C /tmp/bedrock checkout c6ca1a73f7cdc2c2c5642b7412e8d03a49c06216
-dotnet new install /tmp/bedrock
-dotnet new xrmbedrock -n FieldLens -o /tmp/FieldLens --company-name FieldNotes --solution FieldLens --publisher-prefix fnp --dev-url "$DataverseUrl" --allow-scripts no
-(cd /tmp/FieldLens/src/Dataverse/WebResources && npm ci --include=dev && npm test)
-bash build.sh /tmp/FieldLens
-npm install --prefix . --no-save --package-lock=false playwright-core@1.66.1
-CHROMIUM=$(command -v chromium) node --test offline.test.mjs
+npm --prefix ../src/Dataverse/WebResources ci --include=dev
+npm ci --include=dev
+CHROMIUM=$(command -v chromium) npm test
 ```
+
+For just the two rehearsal builds, run `bash build.sh` after installing WebResources dependencies.
+The normal WebResources build emits V1. The rehearsal derives V2 from the bundled files
+without editing the source or changing the normal build output.
 
 `dist/v1` and `dist/v2` each contain a bundled HTML page and a separate service worker. The test runs on loopback and does not require Dataverse access. It installs the PWA in a temporary Chromium profile, launches it offline, observes the app’s own reconnect check, tests the waiting worker and checks the button position after reopening offline. For future releases, change the cache name every time the HTML changes. Keep the worker URL stable.
 
@@ -28,4 +30,4 @@ Use only the dedicated unmanaged `FieldLens` solution. Deploy `inspection.html` 
 3. Import V2 and publish both resources elsewhere in the same environment. Reopen offline: expect V1. Reconnect with Field Lens open. Its `online` handler calls `registration.update()`. Wait for the new worker to be installed and waiting.
 4. Close every client controlled by the old worker. Reopen and check for **V2** and a centred button. Repeat offline.
 
-The playground runs 2.4.0.0. The ignored `dist/FieldLens_*_4_0_0.zip` files are local rehearsal packages; only 2.4 was imported for this revision. Both deployed resources matched the build byte for byte. Chromium used a managed connection for authentication at the Dataverse URL and reopened it offline from the service worker. The V1 → V2 simulation used the local builds. To capture the three PNGs, set `SHOTS` to an output directory and `FIXTURE` to a test image path when running the test. The article uses WebP copies at 2× resolution (390 × 844 CSS pixels), simulated coordinates and a synthetic crack image. Physical-device install, native capture, background updates while the app is closed and session expiry are outside this simulation. The earlier routed browser installability check reported `not-from-secure-origin`.
+To capture the three PNGs, set `SHOTS` to an output directory and `FIXTURE` to a test image path when running the test. The article uses WebP copies at 2× resolution (390 × 844 CSS pixels), simulated coordinates and a synthetic crack image. Physical-device install, native capture, background updates while the app is closed and session expiry are outside this simulation. The earlier routed browser installability check reported `not-from-secure-origin`.

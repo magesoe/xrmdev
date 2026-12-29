@@ -1,5 +1,5 @@
 import { ArrowLeft } from 'lucide-react';
-import inspectionHtml from '../../demos/field-lens/inspection/index.html?raw';
+import inspectionHtml from '../../demos/src/Dataverse/WebResources/src/html/inspection/index.html?raw';
 import { pages } from '../pages';
 import { NoteCode } from './NoteCode';
 import './dataverse.css';

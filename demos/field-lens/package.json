@@ -1,0 +1,11 @@
+{
+  "name": "field-lens-rehearsal",
+  "private": true,
+  "scripts": {
+    "build": "bash build.sh",
+    "test": "npm run build && node --test offline.test.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}
