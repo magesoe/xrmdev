@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<AssemblyName>FieldNotes.FieldLens.Dataverse.Plugins</AssemblyName>
+		<TargetFramework></TargetFramework>
+		<TargetFrameworks>net48;net10.0</TargetFrameworks>
+		<SignAssembly>False</SignAssembly>
+		<AssemblyOriginatorKeyFile>..\..\..\FieldNotes.snk</AssemblyOriginatorKeyFile>
+		<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- Merge dependencies for single-assembly plugin deployment through XrmSync. -->
+		<PackageReference Include="ILRepack.Lib.MSBuild.Task" Version="2.0.48">
+		  <PrivateAssets>all</PrivateAssets>
+		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<PackageReference Include="XrmPluginCore" Version="1.5.0" />
+		<PackageReference Include="Microsoft.Extensions.Logging" Version="9.0.1" />
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+		<PackageReference Include="System.Net.Http" Version="4.3.4" />
+		<PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.16" />
+	</ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <PackageReference Include="Microsoft.CrmSdk.CoreAssemblies" Version="9.0.2.59" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Runtime.Caching" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
+    <PackageReference Include="Microsoft.PowerPlatform.Dataverse.Client" Version="1.2.27" />
+  </ItemGroup>
+
+	<ItemGroup>
+	  <Compile Update="Properties\Settings.Designer.cs">
+	    <DesignTimeSharedInput>True</DesignTimeSharedInput>
+	    <AutoGen>True</AutoGen>
+	    <DependentUpon>Settings.settings</DependentUpon>
+	  </Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Update="Properties\Settings.settings">
+	    <Generator>SettingsSingleFileGenerator</Generator>
+	    <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+	  </None>
+	</ItemGroup>
+
+
+	<Target Name="SignDLL" AfterTargets="MergePluginAssembly" Condition="'$(TargetFramework)' == 'net48' and '$(PackAndSignPlugin)' == 'true' and '$(OS)' == 'Windows_NT'">
+	  <Exec Command="signtool sign /p templatecertpassword /f ..\..\..\plugincert.pfx /tr http://timestamp.digicert.com /fd SHA256 /td SHA256 &quot;$(TargetDir)Merged.$(TargetFileName)&quot;" />
+	</Target>
+	<ItemGroup>
+		<ProjectReference Include="..\..\Shared\SharedContext\SharedContext.csproj" />
+		<ProjectReference Include="..\..\Shared\SharedDomain\SharedDomain.csproj" />
+	</ItemGroup>
+</Project>

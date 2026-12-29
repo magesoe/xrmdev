@@ -79,11 +79,16 @@ test('the open inspection stays on v1 until the waiting worker activates', async
   }
   assert.equal(await oldPage.evaluate(async () => (await navigator.serviceWorker.ready).waiting?.state), 'installed');
   assert.match(await oldPage.locator('aside').innerText(), /V1/);
+  const oldCache = await oldPage.evaluate(async () => (await caches.keys()).find(name => name.startsWith('field-lens-v1.')));
+  assert.ok(oldCache);
   await oldPage.close();
   const check = await context.newPage();
   await check.goto(new URL('/check', url).href);
-  await check.waitForFunction(async () => !(await navigator.serviceWorker.ready).waiting &&
-    (await navigator.serviceWorker.ready).active?.state === 'activated');
+  // An activated worker can still be V1. V2 deletes the old cache during activation.
+  await check.waitForFunction(async name => {
+    const registration = await navigator.serviceWorker.ready;
+    return !await caches.has(name) && registration.active?.state === 'activated';
+  }, oldCache);
   await check.close();
   const updated = await open(2);
   const chooser = updated.waitForEvent('filechooser');

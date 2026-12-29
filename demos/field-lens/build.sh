@@ -1,18 +1,12 @@
 #!/usr/bin/env bash
-# Use a dedicated generated project: the build clears its dist directory.
 set -eu
-here=$(cd "$(dirname "$0")" && pwd)
-cd "${1:?Supply the path to the generated FieldLens project}/src/Dataverse/WebResources"
-page=src/html/inspection
-mkdir -p "$page"
-for release in 1 2; do
-  cp "$here"/inspection/* "$page/"
-  if [ "$release" = 2 ]; then
-    sed -i 's/V1/V2/g' "$page/index.html"
-  fi
-  npm run build
-  out="$here/dist/v$release"
-  mkdir -p "$out"
-  cp dist/fnp_FieldLens/html/inspection.html "$out/"
-  sed -e "s/v1/v$release/g" -e "s/V1/V$release/g" "$here/worker.js" > "$out/worker.js"
-done
+cd "$(dirname "$0")"
+web=../src/Dataverse/WebResources
+npm --prefix "$web" run build
+bundle="$web/dist/fnp_FieldLens/html"
+mkdir -p dist/v1 dist/v2
+cp "$bundle/inspection.html" "$bundle/worker.js" dist/v1/
+# V2 only changes the release marker (which selects the centred layout) and cache.
+# Leave both the checked-in source and the normal XrmSync output at V1.
+sed 's/data-release="V1"/data-release="V2"/; s/>V1</>V2</' dist/v1/inspection.html > dist/v2/inspection.html
+sed 's/field-lens-v1/field-lens-v2/; s/data-release="V1"/data-release="V2"/' dist/v1/worker.js > dist/v2/worker.js
