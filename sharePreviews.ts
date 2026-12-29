@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { imageSize } from 'image-size';
 import type { Plugin } from 'vite';
 import { feedPath, pageFor, pages } from './src/pages';
 
@@ -7,18 +9,42 @@ function escape(value: string) {
   return value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 }
 
+const fieldNotes = Object.values(pages).filter(page =>
+  page.type === 'article' && page.path.startsWith(`${pages.notes.path}/`)
+);
+
+function validateShareImages() {
+  for (const note of fieldNotes) {
+    if (!note.image || !/^[a-z0-9-]+$/.test(note.image)) {
+      throw new Error(`${note.path}: set a share image slug in src/pages.ts`);
+    }
+    const file = `public/share/${note.image}.jpg`;
+    const other = Object.values(pages).find(page => page !== note && page.image === note.image);
+    if (other) {
+      throw new Error(`${note.path}: provide a dedicated share image; ${file} is used by ${other.path}`);
+    }
+    let size;
+    try {
+      size = imageSize(readFileSync(file));
+    } catch {
+      throw new Error(`${note.path}: missing or unreadable share image ${file}`);
+    }
+    if (size.type !== 'jpg' || size.width !== 1200 || size.height !== 630) {
+      throw new Error(`${note.path}: ${file} must be a 1200 × 630 JPEG`);
+    }
+  }
+}
+
 function renderFeed() {
-  const items = Object.values(pages)
-    .filter(page => page.type === 'article' && page.path.startsWith(`${pages.notes.path}/`))
-    .map(page => {
-      const url = escape(origin + page.path);
-      return `    <item>
+  const items = fieldNotes.map(page => {
+    const url = escape(origin + page.path);
+    return `    <item>
       <title>${escape(page.title)}</title>
       <link>${url}</link>
       <guid isPermaLink="true">${url}</guid>
       <description>${escape(page.description)}</description>
     </item>`;
-    });
+  });
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
@@ -96,6 +122,7 @@ export function sharePreviews(): Plugin {
     generateBundle: {
       order: 'post',
       handler(_, bundle) {
+        validateShareImages();
         const index = bundle['index.html'];
         if (index?.type !== 'asset' || typeof index.source !== 'string' || !index.source.includes('<!-- page metadata -->')) {
           this.error('Missing index.html preview template');
