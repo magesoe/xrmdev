@@ -23,6 +23,6 @@ internal static class PluginSetup
         services.AddScoped<AzureService>();
 
         // Dataverse Logic (lexicografical order please)
-        // Add your custom service registrations here
+        services.AddScoped<AccountService>();
     }
 }

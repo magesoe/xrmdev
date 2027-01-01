@@ -17,6 +17,13 @@ export const pages = {
     image: 'field-notes',
     type: 'website',
   },
+  pluginSync: {
+    path: '/field-notes/register-plugins-and-custom-apis-in-code',
+    title: 'Register plugins and custom APIs in code',
+    description: 'Still using the Plugin Registration Tool? Here’s how XrmPluginCore and XrmSync help me catch missing image columns and renamed API parameters before I deploy.',
+    image: 'register-plugins-and-custom-apis-in-code',
+    type: 'article',
+  },
   appStore: {
     path: '/field-notes/dataverse-is-my-app-store',
     title: 'Dataverse is my app store',
