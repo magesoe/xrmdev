@@ -292,7 +292,7 @@ function Home() {
               <a
                 className="outline"
                 aria-label={`Enquire about ${title}`}
-                href={`mailto:mgs@contextand.com?subject=${encodeURIComponent('Agentic engineering: ' + title)}`}
+                href={`mailto:magesoe@gmail.com?subject=${encodeURIComponent('Agentic engineering: ' + title)}`}
               >
                 Get in touch <ArrowUpRight size={17} />
               </a>
@@ -331,8 +331,8 @@ function Home() {
             If you’re wondering how any of this would work on your project, tell
             me about the last change that was supposed to take ten minutes.
           </p>
-          <a className="primary" href="mailto:mgs@contextand.com">
-            mgs@contextand.com <ArrowUpRight size={18} />
+          <a className="primary" href="mailto:magesoe@gmail.com">
+            magesoe@gmail.com <ArrowUpRight size={18} />
           </a>
         </div>
         <div className="signoff">
