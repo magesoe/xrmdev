@@ -17,14 +17,27 @@ public static class JobSetup
     public static JobContext Initialize(string[] args, Action<IServiceCollection>? configureServices)
     {
         ArgumentNullException.ThrowIfNull(args);
-        var dataverseUri = args.Length > 0 ? new Uri(args[0]) : throw new InvalidOperationException("Dataverse Url is needed as the first argument");
+        var broker = Environment.GetEnvironmentVariable("DataverseTokenBrokerSocket");
+        if (broker != null && args.Length > 0)
+            throw new ArgumentException("Omit the URL when using the managed Dataverse connection.", nameof(args));
+
+        var url = broker != null ? Environment.GetEnvironmentVariable("DataverseUrl") : args.FirstOrDefault();
+        var dataverseUri = new Uri(url ?? throw new InvalidOperationException("Dataverse URL is required"));
 
         var services = new ServiceCollection();
         services.AddLogging(builder => builder.AddConsole());
         services.AddDataverseWithOrganizationServices(options =>
         {
-            // Swap with whatever fits you. This uses the token from az login
-            options.TokenCredential = new AzureCliCredential();
+            if (broker != null)
+            {
+                options.CredentialType = DataverseCredentialType.Broker;
+                options.TokenBrokerSocket = broker;
+            }
+            else
+            {
+                options.TokenCredential = new AzureCliCredential();
+            }
+
             options.DataverseUrl = dataverseUri.ToString();
         });
 

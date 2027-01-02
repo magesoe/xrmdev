@@ -1,7 +1,7 @@
 # Adding a demo to a field note
 
 Build the code the reader will see in `FieldNotes.slnx`, the shared
-[XrmBedrock](https://github.com/context-and-oss/XrmBedrock/tree/c6ca1a73f7cdc2c2c5642b7412e8d03a49c06216)
+[XrmBedrock](https://github.com/context-and-oss/XrmBedrock/tree/8c1d7d845c3b53bf5e5e61bb93928c3ac52755bf)
 solution. Reuse the existing projects rather than generating a new solution for each note.
 Paths and commands below are relative to `demos/`.
 

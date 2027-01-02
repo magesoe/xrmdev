@@ -216,3 +216,12 @@
 .lens-source .lens-code {
   margin-top: 8px;
 }
+
+/* Leave room for the generated C# relationship names and nested selectors. */
+@media (min-width: 800px) {
+  .query-note .lens-code {
+    width: min(92vw, 960px);
+    margin-inline: calc(50% - min(46vw, 480px));
+    font-size: clamp(13px, 1.5vw, 16px);
+  }
+}

@@ -9,6 +9,7 @@
 			<InputAssemblies Include="$(TargetDir)Microsoft.Extensions.Logging.Abstractions.dll" />
 			<InputAssemblies Include="$(TargetDir)Newtonsoft.Json.dll" />
 			<InputAssemblies Include="$(TargetDir)SharedContext.dll" />
+            <InputAssemblies Include="$(TargetDir)QueryBuilder.dll" />
 			<InputAssemblies Include="$(TargetDir)XrmPluginCore.dll" />
 			<InputAssemblies Include="$(TargetDir)XrmPluginCore.Abstractions.dll" />
 			<InputAssemblies Include="$(TargetDir)SharedDomain.dll" />

@@ -1,5 +1,8 @@
+using DataverseQuery.QueryBuilder;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Xrm.Sdk.Query;
 using SharedContext.Dao;
+using XrmBedrock.SharedContext;
 
 namespace DataverseLogic.Azure;
 
@@ -12,11 +15,13 @@ public static class AzureConfigSetter
         {
             var dao = provider.GetRequiredService<IAdminDataverseAccessObjectService>();
 
-            var urlFromEnvVar = dao.RetrieveFirst(xrm =>
-                from variable in xrm.EnvironmentVariableValueSet
-                join definition in xrm.EnvironmentVariableDefinitionSet on variable.EnvironmentVariableDefinitionId!.Id equals definition.Id
-                where definition.SchemaName == "fnp_AzureStorageAccountUrl"
-                select variable.Value);
+            var query = new QueryExpressionBuilder<EnvironmentVariableValue>()
+                .Select(v => v.Value)
+                .Expand(v => v.environmentvariabledefinition_environmentvariablevalue, definition => definition
+                    .Where(d => d.SchemaName, ConditionOperator.Equal, "fnp_AzureStorageAccountUrl"))
+                .Top(1)
+                .Build();
+            var urlFromEnvVar = dao.RetrieveList<EnvironmentVariableValue>(query).FirstOrDefault()?.Value;
 
             var storageAccountUrl = urlFromEnvVar ?? "https://www.microsoft.com/";
 

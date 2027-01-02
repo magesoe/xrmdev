@@ -522,6 +522,11 @@ dotnet_diagnostic.SA1519.severity = none	# It has been chosen to accept that a s
 
 dotnet_diagnostic.S3925.severity = none		# rule that requires an implementation that is obsolete in .Net8
 
+# Prefer DataverseQuery for new reads.
+dotnet_diagnostic.CT0015.severity = warning  # Dataverse LINQ
+dotnet_diagnostic.CT0016.severity = warning  # QueryExpression
+dotnet_diagnostic.CT0017.severity = warning  # FetchExpression
+
 [**/DataverseService/Foundation/Dao/*.cs]
 dotnet_diagnostic.MA0016.severity = none 	# We DO want to return Lists
 dotnet_diagnostic.SA1601.severity = none 	# We do not document partial classes that are introduced to organize code
@@ -622,13 +627,6 @@ dotnet_diagnostic.CA1812.severity = none	# Same reason - generated Program class
 
 [test/Tests/DataProducer/**]
 dotnet_diagnostic.MA0048.severity = none 	# Filenames cannot match when using partial classes
-# Deployed XrmContext emits nullable warnings in generated managed-property getters.
+
 [**/SharedContext/Generated/**/*.cs]
 generated_code = false
-dotnet_diagnostic.CS8603.severity = none
-dotnet_diagnostic.CS8602.severity = none
-dotnet_diagnostic.CS8625.severity = none
-
-# XrmContext uses checked as-casts in its expression helper.
-[**/SharedContext/Generated/tables/TableAttributeHelpers.cs]
-dotnet_diagnostic.CS8600.severity = none

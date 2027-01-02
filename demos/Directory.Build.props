@@ -34,6 +34,7 @@
   <!-- Treat warnings as errors are always on when building in release -->
   <PropertyGroup Condition="'$(Configuration)' == 'Release'">
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);CT0015;CT0016;CT0017</WarningsNotAsErrors>
   </PropertyGroup>
 
   <!-- Only post-setup may proceed with vulnerable packages so they can be fixed afterward. -->
@@ -48,7 +49,7 @@
     <PackageReference Include="Meziantou.Analyzer" Version="2.0.138" PrivateAssets="All" />
     <PackageReference Include="SecurityCodeScan.VS2019" Version="5.6.7" PrivateAssets="All" />
     <PackageReference Include="StyleCop.Analyzers" Version="1.2.0-beta.556" PrivateAssets="All" />
-    <PackageReference Include="DataverseAnalyzer" Version="1.0.12" PrivateAssets="All" />
+    <PackageReference Include="DataverseAnalyzer" Version="1.0.13" PrivateAssets="All" />
     <PackageReference Include="SonarAnalyzer.CSharp" Version="9.17.0.82934" PrivateAssets="All" />
   </ItemGroup>
 

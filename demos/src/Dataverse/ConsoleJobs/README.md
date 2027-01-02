@@ -14,7 +14,9 @@ dotnet run --project src/Dataverse/ConsoleJobs/ConsoleJobs.csproj -- SolutionCom
 
 ## Authentication
 
-Uses `AzureCliCredential` - authenticate via Azure CLI before running:
+With a managed Dataverse connection, omit the URL. The job uses the connected environment and broker. See the [team directory comparison](../../../dataverse-query/README.md).
+
+Outside a managed workspace, jobs use `AzureCliCredential`:
 
 ```bash
 az login
