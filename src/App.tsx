@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { Wave } from './components/Atmosphere';
 import { Current } from './components/Current';
+import { QueryNote } from './components/QueryNote';
 import { AppStoreNote } from './components/AppStoreNote';
 import { DataverseNote } from './components/DataverseNote';
 import { chapters } from './essay';
@@ -355,6 +356,15 @@ function FieldNotes() {
         <a href={feedPath} type="application/rss+xml"><Rss size={16} aria-hidden="true" /> RSS feed</a>
       </div>
       <article className="feature block">
+        <img src="/2.webp" alt="" />
+        <div className="label">Dataverse / C#</div>
+        <h2>That shouldn’t<br /><em>compile</em></h2>
+        <p>{pages.query.description}</p>
+        <a href={pages.query.path} className="outline" aria-label={`Read the note: ${pages.query.title}`}>
+          Read the note <ArrowRight size={17} />
+        </a>
+      </article>
+      <article className="feature block">
         <img src="/6.webp" alt="" />
         <div className="label">Power Apps / Mobile</div>
         <h2>Dataverse is<br /><em>my app store</em></h2>
@@ -502,6 +512,7 @@ export default function App() {
       document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
     }
   }, [page]);
+  if (page === pages.query) return <main><Header inNotes /><QueryNote /></main>;
   if (page === pages.appStore) return <main><Header inNotes /><AppStoreNote /></main>;
   if (page === pages.dataverse) return <main><Header inNotes /><DataverseNote /></main>;
   if (page === pages.essay) return <Essay />;

@@ -17,6 +17,13 @@ export const pages = {
     image: 'field-notes',
     type: 'website',
   },
+  query: {
+    path: '/field-notes/dataverse-query',
+    title: 'That shouldn’t compile',
+    description: 'You’ve taken a column out of a Dataverse query. I’ve got a method that still reads it. Why do I have to spot that in a code review?',
+    image: 'dataverse-query',
+    type: 'article',
+  },
   appStore: {
     path: '/field-notes/dataverse-is-my-app-store',
     title: 'Dataverse is my app store',

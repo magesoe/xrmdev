@@ -1,5 +1,7 @@
+using DataverseQuery.QueryBuilder;
 using Microsoft.Crm.Sdk.Messages;
 using Microsoft.Extensions.Logging;
+using Microsoft.Xrm.Sdk.Query;
 using SharedContext.Dao;
 using SharedDomain;
 using XrmBedrock.SharedContext;
@@ -28,15 +30,12 @@ public class DuplicateRuleService(ILogger logger, IAdminDataverseAccessObjectSer
     {
         // Option values are stable across environments; generated enum labels are localized.
         const duplicaterule_statecode inactive = (duplicaterule_statecode)0;
-        var unpublisedRules = adminDao.RetrieveList(xrm => xrm.DuplicateRuleSet
-            .Where(r => r.StateCode == inactive)
-            .Select(r => new DuplicateRule
-            {
-                Id = r.Id,
-                Description = r.Description,
-                Name = r.Name,
-            }));
-        return unpublisedRules.Where(r => r.Description?.ToLowerSolutionDefault()?.Contains("autopublish") ?? false).ToList();
+        var query = new QueryExpressionBuilder<DuplicateRule>()
+            .Where(r => r.StateCode, ConditionOperator.Equal, inactive)
+            .Select(r => r.DuplicateRuleId, r => r.Description, r => r.Name)
+            .Build();
+        return adminDao.RetrieveList<DuplicateRule>(query)
+            .Where(r => r.Description?.ToLowerSolutionDefault()?.Contains("autopublish") ?? false).ToList();
     }
 
     private void PublishRule(DuplicateRule rule)
